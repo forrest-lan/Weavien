@@ -1,7 +1,7 @@
 # Weavien 2.0 — Final local handoff
 
 日期：2026-11-29（Asia/Shanghai）
-状态：源码仓库与新版官网已按 Public Preview 定位推送并上线；Windows 发行资产仍待单独发布。Preview License 保持不变，不宣称正式开源。
+状态：源码仓库、新版官网和 Windows Slim-RC 均已按 Public Preview 定位发布。Preview License 保持不变，不宣称正式开源或稳定版。
 
 ## 首选 Windows 候选
 
@@ -60,14 +60,16 @@
 
 ### 已完成
 
-- 源码仓库：[forrest-lan/Weavien](https://github.com/forrest-lan/Weavien)，Public，`main` 推送至 `8ba208d973a4a0eb024ba1c6e73c9f9d645e96e1`。该提交包含 Public Preview 发布材料及手机窄屏布局修正；无 force push。
-- 官网仓库：[forrest-lan/Weavien-Public-Homepage-flat](https://github.com/forrest-lan/Weavien-Public-Homepage-flat)，Pages 内容提交 `9d1d4cc4cde86ebeb88de9a0aa2b170123bb4c5e`，保留远程旧历史并以已验收新版页面作为当前网站内容。
+- 源码仓库：[forrest-lan/Weavien](https://github.com/forrest-lan/Weavien)，Public，发布材料和手机窄屏修正已推送；无 force push。`v2.0.0-preview.1` 指向发布前确认提交 `798ff28be43090810e263fcf73180e78e230d97e`；后续 README 和报告更新进入 `main`。
+- 官网仓库：[forrest-lan/Weavien-Public-Homepage-flat](https://github.com/forrest-lan/Weavien-Public-Homepage-flat)，最新 Pages 内容提交 `cac66ae747784a52960e1bdecb262e561b641c05`，保留远程旧历史；仅将下载入口和状态文案连接至本次 Pre-release。
 - GitHub Pages：[https://forrest-lan.github.io/Weavien-Public-Homepage-flat/](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)。最新 Pages workflow 成功；首页、下载页、文档页及三份用户文档在线返回正常。
-- Preview License 原样保留。公开仓库仅表示源码可见，不授予自由修改或再分发权利。
+- GitHub Pre-release：[v2.0.0-preview.1](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)，预发布 Tag 指向 `798ff28be43090810e263fcf73180e78e230d97e`。Slim-RC ZIP 和 SHA-256 文件已上传，实际下载回读哈希匹配。
+- Preview License 原样保留。公开仓库和预发布仅表示 Public Preview 可见，不授予自由修改或再分发权利。
 
-### 尚未执行
+### 尚未完成或不在本次范围
 
-- 未创建 Git Tag 或 GitHub Release；未上传 Windows ZIP。首选 Slim-RC 仍为本地冻结候选，SHA-256 为 `DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96`；235.53 MiB 包仍为本地回退备份。
+- 已创建 GitHub Pre-release：<https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1>。90.31 MiB Slim-RC 和 `.sha256` 校验文件已上传；下载 ZIP 的线上回读 SHA-256 与本地一致。该版本是 Public Preview 预发布版，不是稳定版。
+- 235.53 MiB 包仍为本地回退备份，没有上传。
 - 云端 API 实测：BLOCKED；干净 Windows 机器测试：NOT TESTED。
 - 本次公开定位为 **Public Preview**，不是正式开源发布。
 

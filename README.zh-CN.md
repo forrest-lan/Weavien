@@ -1,13 +1,27 @@
-# Weavien
+# Weavien 2.0 — Public Preview
 
-**当前版本：Weavien 2.0。** 日常 `python app.py` 启动提供 Markdown 写作、每日工作台、Workspace、Knowledge、AI 助手、插件与导出能力；OFES 研究能力保留独立入口。
+**A local-first Markdown editor and AI-powered personal knowledge workspace for Windows.**
 
-本地优先的 Markdown 写作与知识工作空间，支持可选的本地 AI。
-
-- Markdown 内部链接与标题锚点修饰键导航。
+Weavien 是一个以 Markdown 为核心、集工作空间、本地知识管理、文档导入与 AI 协作为一体的 Windows 桌面工作台。
 
 [English](README.md) · [代码地图](docs/START_HERE.md) · [构建说明](docs/WINDOWS_BUILD.md)
-[Public Preview 官网](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)
+[官方网站](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/) · [Windows x64 下载](https://github.com/forrest-lan/Weavien/releases/download/v2.0.0-preview.1/Weavien-2.0-Windows-x64-Slim-RC.zip) · [Release 说明与校验文件](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)
+
+**快速入口：** [完整用户手册](website/docs/USER_GUIDE.zh-CN.md) · [Markdown 语法说明](website/docs/MARKDOWN_SYNTAX_REFERENCE.zh-CN.md) · [Quick Start](website/docs/QUICK_START.zh-CN.md)
+
+## 主要功能
+
+- Markdown 编辑、保存、多标签及带标题锚点的内部链接导航。
+- Workspace 工作空间恢复与 Knowledge 本地知识索引/查询。
+- 文档导入。
+- AI 协作，写入前确认并支持撤销。
+- 可选的本地 GGUF 推理；模型文件不包含在下载包中。
+
+## Windows 安装运行
+
+下载上方完整 x64 ZIP，解压全部文件，再运行解压目录中的 `Weavien/Weavien.exe`。请保留配套运行文件，不要只提取 EXE。校验和及发行说明见 [v2.0.0-preview.1 页面](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)。
+
+当前为 **Public Preview**：云端 API 实测因缺少凭据而 **BLOCKED**；干净 Windows 机器测试为 **NOT TESTED**；OFES 不属于本次发行范围。
 
 ## 当前状态
 
@@ -57,4 +71,4 @@ python app.py
 
 ## 发布状态
 
-应用运行时版本标识为 2.0。本仓库是 Public Preview 源码快照，不代表正式 Windows Release。仓库保留受限的 Preview License；本 README 不授予开源再分发或修改权限。首选 Windows 候选为 Slim-RC，尚未作为 GitHub Release 下载项发布。
+应用运行时版本标识为 2.0。Windows 包是 **Public Preview 预发布版**，不是稳定版或正式开源发行。仓库保留受限的 Preview License；本 README 不授予开源再分发或修改权限。首选 90.31 MiB Slim-RC 已发布为 [v2.0.0-preview.1 Pre-release](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)。

@@ -1,10 +1,27 @@
-# Weavien
+# Weavien 2.0 — Public Preview
 
-**Application version: Weavien 2.0.** The daily `python app.py` startup retains Markdown writing, Daily Workbench, Workspace, Knowledge, AI assistant, plugins, and exports without loading the OFES experimental runtime. OFES source, tests, and research documents remain available to the explicit research entrypoints.
-A local-first Markdown writing and knowledge workspace with optional local AI.
+**A local-first Markdown editor and AI-powered personal knowledge workspace for Windows.**
+
+Weavien is a Windows desktop workspace centered on Markdown, combining writing, workspaces, local knowledge management, document import, and AI collaboration.
 
 [简体中文](README.zh-CN.md) · [Architecture](docs/START_HERE.md) · [Windows build](docs/WINDOWS_BUILD.md)
-[Public Preview website](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)
+[Website](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/) · [Windows x64 download](https://github.com/forrest-lan/Weavien/releases/download/v2.0.0-preview.1/Weavien-2.0-Windows-x64-Slim-RC.zip) · [All release files](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)
+
+**Quick links:** [User guide](website/docs/USER_GUIDE.zh-CN.md) · [Markdown syntax](website/docs/MARKDOWN_SYNTAX_REFERENCE.zh-CN.md) · [Quick start](website/docs/QUICK_START.zh-CN.md)
+
+## Main features
+
+- Markdown editing, saving, tabs, and internal links with heading anchors.
+- Workspace recovery and local Knowledge indexing/search.
+- Document import.
+- AI collaboration with explicit confirmation and undo.
+- Optional local GGUF inference; model weights are not included.
+
+## Install on Windows
+
+Download the complete x64 ZIP above, extract all files, then run `Weavien/Weavien.exe` from the extracted directory. Keep the bundled runtime files together; do not extract only the EXE. See the [release page](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1) for the checksum and release notes.
+
+This is a **Public Preview**. Cloud API testing is **BLOCKED** pending credentials, clean Windows machine testing is **NOT TESTED**, and OFES is outside this release scope.
 
 ## Status
 
@@ -47,7 +64,7 @@ Use `build_windows.bat` on Windows. Create a fresh environment from [requirement
 
 This repository is published as a **Public Preview** under the restrictive preview evaluation terms in [LICENSE](LICENSE). It is **not an open-source release** and does not grant unrestricted redistribution, modification, sublicensing, or commercial-use rights. Do not describe it as freely redistributable. Third-party components retain their own licenses: see [notices](THIRD_PARTY_NOTICES.md).
 
-See [preparation report](docs/GITHUB_PREPARATION.md) for publication scope and validation limits. The preferred Windows candidate is the 90.31 MiB Slim-RC; it is not yet a GitHub Release download. Cloud API testing is blocked pending real credentials, and clean-machine Windows testing has not been performed.
+See [preparation report](docs/GITHUB_PREPARATION.md) for publication scope and validation limits. The preferred 90.31 MiB Slim-RC is published on the [v2.0.0-preview.1 pre-release](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1). Cloud API testing is blocked pending real credentials, and clean-machine Windows testing has not been performed.
 
 ## Workspace tree candidate
 
@@ -83,4 +100,4 @@ The current application version identifier is `2.0` (`weavien.__version__`). The
 
 ## Release status
 
-The application source identifies itself as version 2.0. This is a Public Preview source snapshot, not a formal Windows Release. The repository retains a restrictive Preview License; no open-source redistribution or modification permission is granted by this README.
+The application source identifies itself as version 2.0. The Windows package is a **Public Preview pre-release**, not a stable release or formal open-source release. The repository retains a restrictive Preview License; no open-source redistribution or modification permission is granted by this README.

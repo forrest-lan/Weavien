@@ -1,5 +1,5 @@
 role	path	bytes	sha256
-preferred_windows_candidate	C:\Weavien-Package-Slimming-Experiment-20261129\Weavien-2.0-Windows-x64-Slim-RC.zip	94694229	DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96
+preferred_windows_candidate_published_v2.0.0-preview.1	C:\Weavien-Package-Slimming-Experiment-20261129\Weavien-2.0-Windows-x64-Slim-RC.zip	94694229	DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96
 preferred_candidate_exe_extracted	C:\Weavien-Package-Slimming-Experiment-20261129\slim-rc-independent-extract\Weavien\Weavien.exe	16476182	907BD0CB10B8B9EC43062CCF795FC183926C9BD87380B0D8347C8049D5C4BC27
 windows_fallback_backup	release/Weavien-2.0-Windows-x64.zip	246973897	8CC26AB33C4CF4E38E78442E3B3A09C2CF851ACA76F813E69A626B7CC0BCA4A0
 legacy_name_windows_archive_preserved	release/Weavien-v1.0.0-Windows-x64.zip	246973897	8CC26AB33C4CF4E38E78442E3B3A09C2CF851ACA76F813E69A626B7CC0BCA4A0

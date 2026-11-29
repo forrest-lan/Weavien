@@ -10,9 +10,9 @@ This is a **Public Preview**, not an open-source release. The root `LICENSE` is 
 
 - Runtime version: **2.0**.
 - The preferred Windows candidate is the 90.31 MiB Slim-RC. Its SHA-256 is `DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96`.
-- The Windows candidate is not a GitHub Release download. No version tag or Release is created in this Public Preview source push.
+- It is published as the GitHub **Pre-release** [`v2.0.0-preview.1`](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1), not as a stable release. The complete ZIP and `.sha256` file are attached.
 - Accepted Windows GUI scope: Markdown editor, Workspace, Knowledge, document import, AI collaboration with confirmation/undo, local GGUF inference, and Markdown internal links.
 - OFES is outside this Windows release scope and is not represented as complete or accepted.
 - Cloud API testing is blocked pending real credentials. Clean Windows machine testing has not been performed.
 
-The full local checksums and report set are recorded in `RELEASE_SHA256.tsv`, `RELEASE_ASSETS.md`, and `WEAVIEN_2.0_FINAL_HANDOFF.md`.
+The source README and website link directly to the pre-release ZIP. The full checksum and validation records are in `RELEASE_SHA256.tsv`, `RELEASE_ASSETS.md`, and `WEAVIEN_2.0_PUBLIC_PREVIEW_FINAL_REPORT.md`.
