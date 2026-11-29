@@ -1,16 +1,27 @@
-# Weavien 2.0 - Release preparation notes
+# Weavien 2.0 — Release candidate notes
 
-Application runtime version: **2.0** (`weavien.__version__`).
+**Status:** Weavien 2.0 Public Preview preparation. The source and website are published under the existing Preview License; this is not a Windows GitHub Release. Runtime version: **2.0**.
 
-This file is preparation material, not a formal release announcement. Public distribution is blocked until a new license is authorized. The Preview License remains unchanged and does not grant general redistribution or modification rights.
+The approved preferred Windows candidate is the frozen **90.31 MiB Slim-RC**. It was accepted for the following release scope:
 
-## Highlights
+- Markdown-first editing, file open/save, and Workspace recovery.
+- Knowledge indexing and search.
+- Document import.
+- AI collaboration with explicit confirmation and undo.
+- Local GGUF inference when a compatible model is available on the user's machine.
+- Markdown internal links, including relative paths and heading anchors.
 
-- Markdown-first document editing and relative internal links.
-- Workspace navigation and Knowledge retrieval.
-- Optional AI collaboration with user confirmation.
-- Plugin extensions and document import/export.
+OFES is outside this Windows release scope. These notes do not claim that OFES is complete or has passed acceptance.
 
-## Candidate artifacts
+## Verification limits
 
-See `RELEASE_ASSETS.md` and `RELEASE_SHA256.tsv`. The existing full Windows directory archive has a legacy `v1.0.0` filename and requires version/name confirmation before distribution.
+- Cloud API testing: **BLOCKED**; no real credentials were supplied.
+- Clean Windows machine testing: **NOT TESTED**.
+- Local GGUF inference was tested on the current Windows machine with a locally available model; the model is not bundled in the candidate ZIP.
+
+## Candidate and fallback
+
+- Preferred: `C:\Weavien-Package-Slimming-Experiment-20261129\Weavien-2.0-Windows-x64-Slim-RC.zip` — 94,694,229 bytes; SHA-256 `DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96`.
+- Rollback backup: `release/Weavien-2.0-Windows-x64.zip` — 246,973,897 bytes; SHA-256 `8CC26AB33C4CF4E38E78442E3B3A09C2CF851ACA76F813E69A626B7CC0BCA4A0`.
+
+The Preview License remains unchanged. No Windows GitHub Release, version tag, or Windows ZIP upload has been performed. Public source visibility does not grant unrestricted redistribution or modification rights.

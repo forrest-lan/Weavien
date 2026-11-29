@@ -7,11 +7,11 @@
 - Markdown 内部链接与标题锚点修饰键导航。
 
 [English](README.md) · [代码地图](docs/START_HERE.md) · [构建说明](docs/WINDOWS_BUILD.md)
-[GitHub Pages 主页部署](docs/GITHUB_PAGES.md)
+[Public Preview 官网](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)
 
 ## 当前状态
 
-Windows GUI、用户私有 Workspace 与真实 GGUF 仍需在发布前完成实机验收。
+本仓库以 **Public Preview** 形式公开，使用受限的 Preview License，不是正式开源项目。已批准的 Slim-RC 在当前 Windows 机器通过本次范围内的 GUI 验收；干净 Windows 机器尚未测试，云端 API 因缺少真实凭据而阻塞。
 
 支持 Markdown、多标签、Workspace、大纲、搜索、图片、公式、Mermaid、脑图、DOCX 导出及公文辅助。表格采用稳定的源码编辑方式。本地 AI 通过 llama-cpp-python 运行，模型独立，不需要另开 llama-server。
 
@@ -34,7 +34,7 @@ python app.py
 
 ## 许可
 
-当前 LICENSE 仍为限制修改和分发的预览评估许可，尚不是开源许可。公开称为开源前，需要作者选定并替换许可证。详见 docs/GITHUB_PREPARATION.md。
+当前 LICENSE 仍为限制修改和分发的预览评估许可，尚不是开源许可。公开仓库仅表示 Public Preview 源码可见，不授予自由再分发或修改权。详见 docs/GITHUB_PREPARATION.md。
 
 ## 文件夹树候选版
 
@@ -44,14 +44,9 @@ python app.py
 
 默认启动仍使用 HTTP 传输。无本地 HTTP 服务的宿主桥接包含在当前基线中，可用 `启动-Weavien-Bridge.bat` 或 `python app.py --transport bridge --no-debug` 启动。两种方式共用当前源码；桥接模式的 Windows 检查记录见 [HOST_BRIDGE_POC](docs/HOST_BRIDGE_POC.md)。
 
-## OFES 2.2 自治工作台实验
+## OFES 研究代码（不属于本次 Windows 发行范围）
 
-在项目根目录运行 `python app.py --ofes-workbench`，打开真实资料检索、AI 证据分析与报告预览工作台。该入口使用当前 Weavien RAG、AIService 和文件服务；每条协作关系都需要用户授权，保存报告需要单独确认。`python app.py --ofes-lab` 仍用于底层持久自治测试。
-
-
-### 2.2.1 原有 AI 链路接通
-
-自治工作台直接读取 Weavien 原有 AIService 配置，可通过现有模型文件选择器配置 GGUF，并使用原有连接测试验证。工作台与编辑器共用同一个 AIService 实例，不新增模型管理或推理系统。干净源码包不携带用户私有配置；源码模式下需从工作台选择现有模型，打包安装模式继续使用 `%LOCALAPPDATA%/Weavien`。
+仓库保留 OFES 研究源码和研究入口。本次 Windows Public Preview 不包含 OFES 交付承诺；不表示 OFES 已完成或通过验收。
 
 
 ## 用户文档
@@ -62,4 +57,4 @@ python app.py
 
 ## 发布状态
 
-应用运行时版本标识为 2.0。当前工作不代表正式公开发布。仓库保留受限的 Preview License；本 README 不授予开源再分发或修改权限。
+应用运行时版本标识为 2.0。本仓库是 Public Preview 源码快照，不代表正式 Windows Release。仓库保留受限的 Preview License；本 README 不授予开源再分发或修改权限。首选 Windows 候选为 Slim-RC，尚未作为 GitHub Release 下载项发布。

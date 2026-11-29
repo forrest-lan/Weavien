@@ -4,7 +4,7 @@
 A local-first Markdown writing and knowledge workspace with optional local AI.
 
 [简体中文](README.zh-CN.md) · [Architecture](docs/START_HERE.md) · [Windows build](docs/WINDOWS_BUILD.md)
-[GitHub Pages homepage](docs/GITHUB_PAGES.md)
+[Public Preview website](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)
 
 ## Status
 
@@ -45,9 +45,9 @@ Use `build_windows.bat` on Windows. Create a fresh environment from [requirement
 
 ## License and publication status
 
-The existing [LICENSE](LICENSE) is a restrictive preview evaluation license. This snapshot is **not yet an open-source release**. A public open-source license must be chosen by the copyright holder before announcing it as open source. Third-party components retain their own licenses: see [notices](THIRD_PARTY_NOTICES.md).
+This repository is published as a **Public Preview** under the restrictive preview evaluation terms in [LICENSE](LICENSE). It is **not an open-source release** and does not grant unrestricted redistribution, modification, sublicensing, or commercial-use rights. Do not describe it as freely redistributable. Third-party components retain their own licenses: see [notices](THIRD_PARTY_NOTICES.md).
 
-See [preparation report](docs/GITHUB_PREPARATION.md) for scope, validation and remaining release work.
+See [preparation report](docs/GITHUB_PREPARATION.md) for publication scope and validation limits. The preferred Windows candidate is the 90.31 MiB Slim-RC; it is not yet a GitHub Release download. Cloud API testing is blocked pending real credentials, and clean-machine Windows testing has not been performed.
 
 ## Workspace tree candidate
 
@@ -61,18 +61,14 @@ modes use this source snapshot. Prebuilt UI assets are included; Node is only
 needed after frontend changes. See the [host bridge notes](docs/HOST_BRIDGE_POC.md).
 
 
-## OFES 2.2 Autonomous Workbench
+## OFES research code (outside this Public Preview's Windows release scope)
 
-Launch the desktop research-to-report workflow with `python app.py --ofes-workbench`.
-It composes the existing RAG and AI capabilities, displays proposed relations and
-permissions, requires explicit relation authorization, and requires separate
-confirmation before saving a report. The durable-runtime test lab remains
-available with `python app.py --ofes-lab`.
+OFES research source and explicit research entrypoints remain in this repository. OFES is outside the current Windows release scope and is not represented as complete or accepted for this release. The standard `python app.py` desktop startup does not load the OFES experimental runtime.
 
 
 ## License status
 
-This source tree currently includes the Weavien Preview 1 License. It restricts redistribution and modification and is not an open-source license. No public source release or open-source permissions are implied until the copyright holder selects and authorizes a replacement license. Third-party components retain their own licenses.
+This source tree currently includes the Weavien Preview 1 License. The repository's public visibility is for preview evaluation; the license restricts redistribution and modification and is not an open-source license. No open-source permissions are implied. Third-party components retain their own licenses.
 
 ## Release preparation
 
@@ -87,4 +83,4 @@ The current application version identifier is `2.0` (`weavien.__version__`). The
 
 ## Release status
 
-The application source identifies itself as version 2.0. No formal public release is represented by this preparation. The repository currently retains a restrictive Preview License; no open-source redistribution or modification permission is granted by this README.
+The application source identifies itself as version 2.0. This is a Public Preview source snapshot, not a formal Windows Release. The repository retains a restrictive Preview License; no open-source redistribution or modification permission is granted by this README.

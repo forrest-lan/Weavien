@@ -1,21 +1,18 @@
-# GitHub source snapshot
+# Weavien 2.0 Public Preview publication notes
 
-## Baseline
+The desktop application source is published at [forrest-lan/Weavien](https://github.com/forrest-lan/Weavien). The website and user documentation are published from the separate [Weavien-Public-Homepage-flat](https://github.com/forrest-lan/Weavien-Public-Homepage-flat) repository through GitHub Pages.
 
-On 2026-10-30, the user selected the complete Weavien Host Bridge PoC5 source snapshot as the new working baseline. The visible application version remains v0.7.0 Preview 2; this baseline decision does not claim a final release or alter the application's feature code.
+## Preview terms
 
-The snapshot includes the optional host-bridge transport, workspace and template-window fixes, bilingual README files, and a GitHub Pages homepage with an Actions deployment workflow. Normal startup still uses HTTP transport. `启动-Weavien-Bridge.bat` selects the no-local-HTTP path.
+This is a **Public Preview**, not an open-source release. The root `LICENSE` is the restrictive Weavien Preview 1 License. Public visibility does not grant unrestricted redistribution, modification, sublicensing, or commercial-use rights. Third-party components retain their own licenses; see `THIRD_PARTY_NOTICES.md`.
 
-## Build and publication flow
+## Application and Windows package
 
-- Extract the complete source ZIP at the project root.
-- Preserve an existing `.venv-build` when refreshing the source. `build_windows.bat` now prefers `WEAVIEN_BUILD_PYTHON`, then `.venv-build`, `.venv`, and finally `python` from `PATH`.
-- The build entry point does not download dependencies or create a new environment. It builds with `Weavien.spec`, verifies the onedir package and writes a Windows ZIP under `release/`.
-- GitHub Pages publishes only `website/` through `.github/workflows/pages.yml`. A public repository still exposes all committed source files and documents.
+- Runtime version: **2.0**.
+- The preferred Windows candidate is the 90.31 MiB Slim-RC. Its SHA-256 is `DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96`.
+- The Windows candidate is not a GitHub Release download. No version tag or Release is created in this Public Preview source push.
+- Accepted Windows GUI scope: Markdown editor, Workspace, Knowledge, document import, AI collaboration with confirmation/undo, local GGUF inference, and Markdown internal links.
+- OFES is outside this Windows release scope and is not represented as complete or accepted.
+- Cloud API testing is blocked pending real credentials. Clean Windows machine testing has not been performed.
 
-## Release limits
-
-- The current `LICENSE` is a restrictive preview evaluation license, not an open-source license. Do not advertise the repository as open source until the copyright holder chooses and applies a public license.
-- The WeChat and Alipay images are labeled non-payment placeholders. Replace and verify them before enabling real support links.
-- This workspace cannot validate a Windows build, WebView2 behavior or local GGUF inference. The current source is a baseline, not proof that a newly built portable ZIP has passed those checks.
-- Preserve third-party notices and the bundled offline frontend assets.
+The full local checksums and report set are recorded in `RELEASE_SHA256.tsv`, `RELEASE_ASSETS.md`, and `WEAVIEN_2.0_FINAL_HANDOFF.md`.
