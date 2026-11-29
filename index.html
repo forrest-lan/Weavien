@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weavien 2.0</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./css/editor.css">
+  <link rel="stylesheet" href="./css/document.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <link rel="stylesheet" href="./css/official_layout.generated.css">
+  <link rel="stylesheet" href="./css/official.css">
+  <link rel="stylesheet" href="./css/official_preview_page.css">
+  <link rel="stylesheet" href="./css/ai.css">
+  <link rel="stylesheet" href="./css/outline.css">
+<link rel="stylesheet" href="./css/daily_workbench.css">
+<link rel="stylesheet" href="./css/reading_themes.css">
+  <link rel="stylesheet" href="./css/theme_visuals.css">
+</head>
+<body>
+  <header id="app-header">
+    <div class="titlebar-left">
+      <button id="toggle-sidebar-btn" class="icon-btn" type="button" title="切换侧边栏" aria-label="切换侧边栏" data-ui-icon="sidebar"></button>
+      <div class="app-brand" aria-label="Weavien">
+        <span class="brand-mark">W</span>
+        <span class="brand-name">Weavien</span>
+      </div>
+      <nav id="app-menu" aria-label="主菜单">
+        <div class="menu-item"><button type="button" data-menu="file" aria-expanded="false">文件</button></div>
+        <div class="menu-item"><button type="button" data-menu="edit" aria-expanded="false">编辑</button></div>
+        <div class="menu-item"><button type="button" data-menu="format" aria-expanded="false">格式</button></div>
+        <div class="menu-item"><button type="button" data-menu="official" aria-expanded="false">公文</button></div>
+        <div class="menu-item"><button type="button" data-menu="help" aria-expanded="false">帮助</button></div>
+      </nav>
+    </div>
+
+    <div class="titlebar-center" id="titlebar-document">
+      <span id="file-name" hidden>未命名.md</span>
+      <span id="disk-state">已保存</span>
+    </div>
+
+    <div class="titlebar-right">
+      <button id="open-daily-workbench" class="daily-header-trigger header-icon-action" type="button" title="每日工作启动台" aria-label="每日工作启动台" data-ui-icon="calendar"></button>
+      <button id="open-ai-assistant" class="daily-header-trigger header-icon-action" type="button" title="AI 助手 (Alt+A)" aria-label="AI 助手" aria-keyshortcuts="Alt+A" data-ui-icon="sidebar"></button>
+      <div id="window-controls" hidden aria-label="窗口控制">
+        <button type="button" data-window-action="minimize" aria-label="最小化" title="最小化">−</button>
+        <button type="button" data-window-action="toggle-maximize" aria-label="最大化" title="最大化">□</button>
+        <button type="button" data-window-action="close" aria-label="关闭窗口" title="关闭窗口">×</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+
+    <div id="note-capsule-overlay" class="note-capsule-overlay" hidden>
+      <section class="note-capsule-dialog" role="dialog" aria-modal="true" aria-labelledby="note-capsule-title">
+        <div class="note-capsule-head"><h2 id="note-capsule-title">速记</h2><button id="note-capsule-close" type="button" title="关闭" aria-label="关闭" data-ui-icon="close"></button></div>
+        <p>随手记下来，自动保存到工作空间的「笔记胶囊.md」。</p>
+        <textarea id="note-capsule-input" rows="5" placeholder="一个念头、一件待办、一段灵感……"></textarea>
+        <div id="note-capsule-status" class="note-capsule-status" role="status"></div>
+        <div class="note-capsule-actions"><span>Ctrl+Enter 保存 · Esc 关闭</span><button id="note-capsule-save" class="daily-button daily-button-primary" type="button">保存</button></div>
+      </section>
+    </div>
+    <aside id="sidebar" class="sidebar" aria-label="文档侧栏">
+      <div class="sidebar-head">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" data-tab="outline" type="button">大纲</button>
+          <button class="tab-btn" data-tab="files" type="button">工作空间</button>
+        </div>
+        <button id="collapse-sidebar-btn" class="sidebar-close" type="button" title="收起侧边栏" aria-label="收起侧边栏" data-ui-icon="left"></button>
+      </div>
+      <div class="sidebar-content">
+        <section id="panel-outline" class="sidebar-panel active">
+          <div class="panel-title"><span>文档结构</span><span class="outline-controls"><span class="outline-count"></span><button id="outline-fold-all" type="button" title="全部折叠" aria-label="全部折叠">全部折叠</button></span></div>
+          <div class="outline-list"><div class="outline-empty">暂无文档结构</div></div>
+        </section>
+        <section id="panel-files" class="sidebar-panel">
+          <div class="panel-title"><span id="file-panel-section-label">自由写作</span></div>
+          <div class="workspace-folder">
+            <div class="workspace-folder-row">
+              <div id="workspace-folder-path" class="workspace-folder-path" title="">—</div>
+              <div class="workspace-folder-actions">
+                <button id="workspace-new-file" class="panel-action workspace-icon-action" type="button" title="新建文档" aria-label="新建文档" data-ui-icon="filePlus"></button>
+                <button id="workspace-new-folder" class="panel-action workspace-icon-action" type="button" title="在选中目录新建文件夹" aria-label="新建文件夹" data-ui-icon="folderPlus"></button>
+                <button id="workspace-add-file" class="panel-action workspace-icon-action" type="button" title="复制已有文件到选中目录" aria-label="添加文件" data-ui-icon="import"></button>
+                <button id="workspace-choose-folder" class="panel-action workspace-icon-action" type="button" title="选择文件夹作为工作空间" aria-label="选择工作空间" data-ui-icon="folder"></button>
+                <button id="workspace-leave-folder" class="panel-action workspace-icon-action" type="button" title="移出工作空间，保留磁盘文件及已打开文档" aria-label="移出工作空间" hidden data-ui-icon="leave"></button>
+              </div>
+            </div>
+            <div id="workspace-file-list" class="workspace-file-list"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+    <div class="workbench-column">
+<div id="document-tabs" class="document-tabs" aria-label="打开的页面">
+    <div class="document-tab-list" role="tablist" aria-label="打开的页面"></div>
+    <button id="new-tab-button" class="document-tab-new" type="button" title="新建文档" aria-label="新建文档" data-ui-icon="plus"></button>
+    <div class="document-tab-spacer" aria-hidden="true"></div>
+  </div>
+    <section id="daily-workbench" class="daily-workbench" aria-label="每日工作启动台" hidden>
+      <div class="daily-workbench-scroll">
+        <header class="daily-hero">
+          <div class="daily-brandline"><span>WEAVIEN</span><span>DAILY WORK BRIEFING</span></div>
+          <div class="daily-date" id="daily-date"></div>
+          <p class="daily-greeting" id="daily-greeting">早上好，今天也开始了。</p>
+          <h1>今天，先理清思路。</h1>
+          <p class="daily-subtitle">不必急着完成所有事情，先找到值得投入的一件事。</p>
+        </header>
+        <div class="daily-capture-row"><button id="daily-quick-capture" type="button" class="daily-button daily-button-secondary">✎ 速记</button><span class="daily-muted">捕捉灵感 · Ctrl+Shift+N</span></div>
+        <div class="daily-grid">
+          <section class="daily-card daily-inspiration">
+            <div class="daily-card-kicker">TODAY'S INTENTION · 每日暗示</div>
+            <h2 id="daily-inspiration-title">把注意力留给真正重要的事情。</h2>
+            <p id="daily-inspiration-prompt">开始之前，先想一想：今天哪件事完成后，会让你觉得这一天很值得？</p>
+            <div class="daily-source" id="daily-source" hidden>
+              <div class="daily-card-kicker">FROM YOUR NOTES · 取自你的资料</div>
+              <button class="daily-source-quote" id="daily-source-text" type="button"></button>
+              <small id="daily-source-meta"></small>
+            </div>
+          </section>
+          <section class="daily-card">
+            <div class="daily-card-head"><div><div class="daily-card-kicker">OPEN LOOPS · 待继续</div><h2>尚未完成的事项</h2></div><span class="daily-count" id="daily-task-count">0</span></div>
+            <div id="daily-task-list" class="daily-list"><p class="daily-muted">正在整理近期工作……</p></div>
+            <div class="daily-hidden-row" id="daily-hidden-row" hidden>
+              <span class="daily-muted" id="daily-hidden-summary"></span>
+              <button class="daily-text-button" id="daily-restore-hidden" type="button">恢复</button>
+            </div>
+          </section>
+          <section class="daily-card">
+            <div class="daily-card-kicker">RECENT WORK · 工作延续</div><h2>最近在做什么</h2>
+            <div id="daily-recent-list" class="daily-list"><p class="daily-muted">正在读取最近打开的文档……</p></div>
+          </section>
+          <section class="daily-card daily-discovery-card" aria-label="知识关联">
+            <div class="daily-card-head"><div><div class="daily-card-kicker">KNOWLEDGE · 资料关联</div><h2>与今天有关的资料</h2></div><div class="daily-plan-actions"><button id="daily-discover-refresh" class="daily-text-button" type="button">查找关联</button><button id="daily-discover-ai" class="daily-text-button" type="button" disabled>提炼观点与摘要</button></div></div>
+            <div id="daily-discovery-status" class="daily-muted">根据今日方向查找相关资料；整理特定主题时，可在下方填写研究主题。AI 草稿由你审阅。</div>
+            <div id="daily-discovery-list" class="daily-list"></div>
+          </section>
+          <section class="daily-card daily-ai-briefing" aria-label="AI 每日简报">
+            <div class="daily-card-head"><div><div class="daily-card-kicker">AI · DAILY BRIEFING</div><h2>今天值得关注</h2></div><button id="daily-generate-briefing" class="daily-text-button" type="button">生成简报</button></div>
+            <div id="daily-ai-briefing-status" class="daily-muted">从真实待办和知识来源生成；由你决定是否采纳。</div>
+            <div id="daily-ai-briefing-text" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;max-height:320px;overflow:auto">点击「生成简报」开始。</div>
+          </section>
+          <section class="daily-card daily-plan-card">
+            <div class="daily-plan-heading"><div><div class="daily-card-kicker">DAILY RECORD · 今日工作</div><h2 id="daily-record-date">今日工作</h2></div></div>
+            <p id="daily-record-path" class="daily-muted"></p>
+            <p id="daily-plan-summary" class="daily-record-preview"></p><small class="daily-muted">预览已保存的内容；编辑中的修改请在主编辑器查看。</small>
+            <div class="daily-plan-actions">
+              <button id="daily-open-plan" class="daily-button daily-button-primary" type="button">打开今日工作</button>
+              <button id="daily-history" class="daily-button" type="button">查看历史记录</button>
+              <span id="daily-plan-status" class="daily-muted"></span>
+            </div>
+            <div id="daily-location-actions" class="daily-plan-actions" hidden>
+              <button id="daily-choose-workspace" class="daily-button" type="button">选择工作空间</button>
+              <button id="daily-save-as" class="daily-button" type="button">另存为…</button>
+            </div>
+            <div id="daily-history-list" class="daily-history-list" hidden></div>
+            <details class="daily-assist"><summary>整理建议</summary>
+              <label class="daily-field-label" for="daily-intention">想请 AI 帮你整理什么？</label>
+              <textarea id="daily-intention" rows="2" placeholder="补充今天的方向，或需要整理的问题……"></textarea>
+              <p id="daily-intention-summary" hidden></p>
+              <button id="daily-build-plan" class="daily-button" type="button">生成建议草稿</button>
+              <div id="daily-proposal" hidden><p>建议草稿 · 尚未写入今日记录，可在主编辑器中参考整理。</p><pre id="daily-proposal-text"></pre></div>
+            </details>
+          </section>
+        </div>
+        <div class="daily-template-entry"><button id="daily-template-manager" class="daily-text-button" type="button">管理新建记录模板</button><span id="daily-template-current" hidden></span></div>
+        <footer class="daily-footer">
+          <div>
+            <strong>准备好开始了吗？</strong>
+            <p>提醒，而不打扰；建议，而不替你做主。</p>
+            <label class="daily-launch-toggle"><input type="checkbox" id="daily-show-on-launch"> 启动时显示每日工作台</label>
+          </div>
+          <div class="daily-footer-actions"><button id="daily-continue" class="daily-button daily-button-primary" type="button">打开今日工作</button><button id="daily-resume" class="daily-button daily-button-quiet" type="button">继续上次工作</button><button id="daily-skip" class="daily-text-button" type="button">下次直接进入编辑器</button></div>
+        </footer>
+        <p class="daily-disclaimer">工作提示来自磁盘上最近打开或修改的文档，以及其中明确标记的待办，点击可定位原文；忽略或推迟只影响启动台显示，不会修改原始文档。</p>
+      </div>
+    </section>
+    <section id="editor-workspace">
+      <section id="welcome-panel" class="welcome-panel" hidden aria-label="欢迎">
+        <strong>欢迎使用 Weavien</strong>
+        <p>在下方开始写作，或通过「文件」打开文档。Markdown、公文、AI 写作，随文档一起工作。</p>
+        <span>Ctrl+O 打开 · Ctrl+S 保存 · 帮助 → 示例文档</span>
+        <button id="welcome-start" type="button">开始写作</button>
+      </section>
+      <section id="editor-shell"><div id="editor"></div></section>
+    </section>
+    </div>
+  </main>
+
+
+  <footer id="app-statusbar">
+    <div class="status-left">
+      <span id="status" role="status" aria-live="polite">启动中…</span>
+    </div>
+    <div class="status-right">
+      <span id="document-stats">0 字符 · 1 行</span>
+      <span class="status-separator" aria-hidden="true"></span>
+      <span id="revision">rev -</span>
+      <span class="status-separator" aria-hidden="true"></span>
+      <span id="dirty" aria-live="polite">-</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

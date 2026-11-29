@@ -1,0 +1,179 @@
+/* Weavien reading themes — independent from Shell appearance.
+   Edit this file to customize article colors. Does not style CM6 internals. */
+#editor-shell[data-reading-theme="classic"] {
+  --wv-doc-text:#33353b; --wv-doc-heading:#22242a; --wv-doc-muted:#767c85;
+  --wv-doc-border:#e6e4de; --wv-doc-soft:#f7f6f3; --wv-doc-link:#2f6bb0;
+  --wv-doc-code:#3a3d44; --wv-reading-paper:#fff;
+  --wv-reading-quote:#f7f8fa; --wv-reading-table-head:#f2f5f8;
+  --wv-reading-table-alt:#fafbfd; --wv-reading-inline-code:#f1f3f5;
+}
+#editor-shell[data-reading-theme="warm"] {
+  --wv-doc-text:#40372d; --wv-doc-heading:#30251c; --wv-doc-muted:#887765;
+  --wv-doc-border:#e4d5bf; --wv-doc-soft:#f7eddd; --wv-doc-link:#986238;
+  --wv-doc-code:#51402f; --wv-reading-paper:#fffaf1;
+  --wv-reading-quote:#f4ead9; --wv-reading-table-head:#eee0ca;
+  --wv-reading-table-alt:#fbf2e5; --wv-reading-inline-code:#f0e4d2;
+  --wv-code-comment:#9a8068; --wv-code-string:#4d794d;
+  --wv-code-number:#a65d28; --wv-code-keyword:#87538f; --wv-code-type:#456f91;
+  --wv-code-function:#386f83; --wv-code-tag:#a34d45; --wv-code-attribute:#547b69;
+}
+#editor-shell[data-reading-theme="fresh"] {
+  --wv-doc-text:#293e4c; --wv-doc-heading:#17354a; --wv-doc-muted:#6e8796;
+  --wv-doc-border:#cbdfe9; --wv-doc-soft:#eaf4f9; --wv-doc-link:#08799f;
+  --wv-doc-code:#29485b; --wv-reading-paper:#f7fbfe;
+  --wv-reading-quote:#e8f3f8; --wv-reading-table-head:#dcecf4;
+  --wv-reading-table-alt:#f0f7fa; --wv-reading-inline-code:#e2f0f5;
+  --wv-code-comment:#8293a5; --wv-code-string:#25805d;
+  --wv-code-number:#bd6a2b; --wv-code-keyword:#8554a8; --wv-code-type:#286da5;
+  --wv-code-function:#267d91; --wv-code-tag:#b34d58; --wv-code-attribute:#338276;
+}
+#editor-shell[data-reading-theme="night"] {
+  --wv-doc-text:#d9e0e8; --wv-doc-heading:#f0f4f8; --wv-doc-muted:#9aa8b8;
+  --wv-doc-border:#394654; --wv-doc-soft:#263442; --wv-doc-link:#8bc8e8;
+  --wv-doc-code:#d5deea; --wv-reading-paper:#202a35;
+  --wv-reading-quote:#263543; --wv-reading-table-head:#344454;
+  --wv-reading-table-alt:#263543; --wv-reading-inline-code:#344454;
+  --wv-code-comment:#8293a8; --wv-code-string:#9bd3a8;
+  --wv-code-number:#efb77c; --wv-code-keyword:#d0a3ed; --wv-code-type:#91bff0;
+  --wv-code-function:#83d0e1; --wv-code-tag:#f09a9a; --wv-code-attribute:#8ed6c0;
+  --wv-doc-quote:#bdc8d4;
+}
+#editor-workspace[data-reading-theme] {
+  --wv-paper-bg:var(--wv-reading-paper,#fff);
+  --wv-paper-border:var(--wv-doc-border);
+}
+#editor-shell[data-reading-theme] .wv-heading { color:var(--wv-doc-heading); }
+#editor-shell[data-reading-theme] .wv-paragraph,
+#editor-shell[data-reading-theme] .wv-list-item,
+#editor-shell[data-reading-theme] .wv-strong,
+#editor-shell[data-reading-theme] .wv-emphasis { color:var(--wv-doc-text); }
+#editor-shell[data-reading-theme] .wv-link,
+#editor-shell[data-reading-theme] .wv-autolink { color:var(--wv-doc-link); }
+#editor-shell[data-reading-theme] .wv-blockquote {
+  color:var(--wv-doc-quote,var(--wv-doc-muted));
+  background:var(--wv-reading-quote);
+  border-left-color:var(--wv-doc-link);
+}
+#editor-shell[data-reading-theme] .wv-callout {
+  color:var(--wv-doc-text); background:var(--wv-doc-soft);
+  border:1px solid var(--wv-doc-border);
+}
+#editor-shell[data-reading-theme] .wv-code-inline {
+  color:var(--wv-doc-code); background:var(--wv-reading-inline-code);
+  border-color:var(--wv-doc-border);
+}
+#editor-shell[data-reading-theme] .wv-code-block {
+  color:var(--wv-doc-code); background:var(--wv-doc-soft);
+  border:1px solid var(--wv-doc-border); border-radius:8px;
+}
+#editor-shell[data-reading-theme] .wv-table {
+  color:var(--wv-doc-text); background:var(--wv-reading-paper);
+  border-color:var(--wv-doc-border);
+}
+#editor-shell[data-reading-theme] .wv-table th {
+  color:var(--wv-doc-heading); background:var(--wv-reading-table-head);
+}
+#editor-shell[data-reading-theme] .wv-table th,
+#editor-shell[data-reading-theme] .wv-table td { border-color:var(--wv-doc-border); }
+#editor-shell[data-reading-theme] .wv-table tbody tr:nth-child(even) td {
+  background:var(--wv-reading-table-alt);
+}
+#editor-shell[data-reading-theme] .wv-footnote-reference,
+#editor-shell[data-reading-theme] .wv-footnote-definition { color:var(--wv-doc-muted); }
+#editor-shell[data-reading-theme="night"] .wv-mindmap-view,
+#editor-shell[data-reading-theme="night"] .wv-mindmap-node rect { fill:#263543; background:#263543; stroke:#526477; }
+#editor-shell[data-reading-theme="night"] .wv-mindmap-label { fill:#e1e8ef; }
+
+
+
+/* Fresh reading theme retains the former colourful-document palette. */
+/* Coloured-document mode uses Presentation-owned decoration classes. */
+#editor-shell[data-reading-theme="fresh"] .wv-syntax-comment { color: #75839b; }
+#editor-shell[data-reading-theme="fresh"] .wv-syntax-keyword { color: #7f3aa0; }
+#editor-shell[data-reading-theme="fresh"] .wv-syntax-function { color: #1b64b0; }
+/* ---------------------------------------------------------------------------
+   Content-colour palette migrated from the former application appearance mode.
+
+   The quiet theme above keeps one ink and one accent. This theme gives each
+   long-form element its own calm hue so structure is readable at a glance,
+   while every colour stays low-saturation and every surface stays warm: the
+   goal is legible hierarchy, not decoration. It only ever styles
+   Presentation-owned classes, never CodeMirror internals.
+   --------------------------------------------------------------------------- */
+#editor-shell[data-reading-theme="fresh"] {
+  --wv-doc-text: #31343a;
+  --wv-doc-heading: #1f2a37;
+  --wv-doc-link: #2f6bb0;
+  --wv-doc-soft: #f4f7fb;
+  --wv-doc-soft-strong: #eaf0f8;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-heading-1 { color: #2f6bb0; }
+#editor-shell[data-reading-theme="fresh"] .wv-heading-2 { color: #2f7d6b; }
+#editor-shell[data-reading-theme="fresh"] .wv-heading-3 { color: #a35b2a; }
+#editor-shell[data-reading-theme="fresh"] .wv-heading-4,
+#editor-shell[data-reading-theme="fresh"] .wv-heading-5,
+#editor-shell[data-reading-theme="fresh"] .wv-heading-6 { color: #6b5aa6; }
+#editor-shell[data-reading-theme="fresh"] .wv-strong { color: #1f2a37; }
+#editor-shell[data-reading-theme="fresh"] .wv-emphasis { color: #4a5560; }
+#editor-shell[data-reading-theme="fresh"] .wv-link,
+#editor-shell[data-reading-theme="fresh"] .wv-autolink {
+  color: #2f6bb0;
+  text-decoration-color: rgba(47, 107, 176, .38);
+}
+#editor-shell[data-reading-theme="fresh"] .wv-code-inline {
+  color: #3a4a6b;
+  background: #f2f5fb;
+  border-color: #e2e9f5;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-code-block,
+#editor-shell[data-reading-theme="fresh"] .wv-mermaid {
+  color: #33415c;
+  background: #f7f9fc;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-mermaid { background: #f3f4fc; }
+#editor-shell[data-reading-theme="fresh"] .wv-blockquote {
+  color: #4a5560;
+  border-left-color: #9fb4d4;
+  background: linear-gradient(90deg, rgba(90, 130, 190, .05), transparent 66%);
+}
+#editor-shell[data-reading-theme="fresh"] .wv-callout {
+  color: #3f4a5a;
+  background: rgba(90, 130, 190, .06);
+}
+#editor-shell[data-reading-theme="fresh"] .wv-callout[data-variant="note"],
+#editor-shell[data-reading-theme="fresh"] .wv-callout[data-variant="info"] {
+  color: #33506e;
+  background: rgba(65, 105, 145, .075);
+}
+#editor-shell[data-reading-theme="fresh"] .wv-callout[data-variant="warning"],
+#editor-shell[data-reading-theme="fresh"] .wv-callout[data-variant="important"] {
+  color: #6e5432;
+  background: rgba(190, 133, 60, .085);
+}
+#editor-shell[data-reading-theme="fresh"] .wv-table {
+  background: #fffefb;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-table th {
+  color: #24303f;
+  background: #f2f6fc;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-table tbody tr:nth-child(even) td { background: #fbfcfe; }
+#editor-shell[data-reading-theme="fresh"] .wv-task-checkbox { border-color: #6f93c4; }
+#editor-shell[data-reading-theme="fresh"] .wv-task-checkbox[aria-checked="true"] {
+  border-color: #2f6bb0;
+  background: #e8f0fa;
+  color: #2f6bb0;
+}
+#editor-shell[data-reading-theme="fresh"] .wv-footnote-reference { color: #2f6bb0; }
+#editor-shell[data-reading-theme="fresh"] .wv-math-view { color: #2b3440; }
+#editor-shell[data-reading-theme="fresh"] .wv-mindmap-node rect { fill: #fbfcff; }
+#editor-shell[data-reading-theme="fresh"] .wv-mindmap-node.is-root rect { fill: #eef4fd; stroke: #a9c4e8; }
+#editor-shell[data-reading-theme="fresh"] .wv-mindmap-edge { stroke: #bcc9dd; }
+
+
+
+/* Paper canvas is owned by reading theme, not by application appearance. */
+#editor-workspace[data-reading-theme] {
+  --wv-paper-bg: var(--wv-reading-paper, #fff);
+  --wv-paper-border: var(--wv-doc-border, #e6e4de);
+}

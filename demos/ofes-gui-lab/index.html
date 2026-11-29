@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OFES Dynamic Workspace Lab</title><link rel="stylesheet" href="../../js/ofes/dynamic_ui_renderer.css"><link rel="stylesheet" href="./lab.css"></head>
+<body><header><div><div class="eyebrow">WEAVIEN · OFES EXPERIMENT</div><h1>动态工作空间实验室</h1><p>界面只呈现 Python 生成的 Presentation；发现、关系与执行均由 Python 决定。</p></div><span class="version">v1.8 LAB</span></header>
+<main><aside class="panel controls"><h2>关系拓扑</h2><p class="muted">功能单元独立存在，关系决定当前工作空间。</p>
+<div class="unit-list" id="unit-list"></div><h3>可建立的关系</h3><div class="relation-actions" id="relation-actions"></div>
+<div class="actions"><button id="register-writer" class="secondary">注册 Document Writer</button><button id="suggest-relations" class="secondary">寻找兼容关系</button><input id="document-path" value="ofes-summary.md" aria-label="保存路径"><button id="save-document" class="secondary">确认保存摘要预览</button></div>
+<div class="legend"><span><i class="dot online"></i>单元在线</span><span><i class="line"></i>活动关系</span></div></aside>
+<section class="workspace"><div class="workspace-head"><div><h2 id="workspace-title">Research Workspace</h2><p class="muted" id="workspace-status">等待关系网络形成</p></div><span class="count" id="counts">0 个单元 · 0 条关系</span></div><div id="workspace-root" class="workspace-root"><div class="empty">当前没有活动关系。请从左侧添加关系。</div></div>
+<div class="event-panel"><h3>运行事件</h3><ol id="events"><li>实验环境已就绪。</li></ol></div></section></main>
+<footer>Real Capability 独立实验入口 · 保存必须明确确认 · 不修改 CM6 或原始 Markdown</footer>
+<script type="module" src="./lab.js"></script></body></html>

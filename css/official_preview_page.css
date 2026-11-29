@@ -1,0 +1,52 @@
+/* Official-document HTML fallback preview ONLY. Editor/other documents unchanged.
+   A4/margins and base font/line heights use official_layout.generated.css.
+   Type-specific fonts follow official_standard.docx template. */
+.official-preview-panel .official-preview-scroll.official-html-mode {
+  overflow:auto; display:block; padding:22px 16px 32px;
+}
+.official-preview-panel .official-preview-pages.official-html-mode {
+  display:flex; flex-direction:column; align-items:center; gap:20px;
+  width:100%; height:auto;
+}
+.official-preview-panel .official-preview-pages.official-html-mode .official-paper {
+  flex:none; max-width:none; min-height:var(--official-page-height);
+  width:var(--official-page-width); height:var(--official-page-height);
+  padding:var(--official-top-margin) var(--official-right-margin) var(--official-bottom-margin) var(--official-left-margin);
+  font-family:"FangSong","仿宋","STFangsong",serif;
+}
+.official-preview-panel .official-html-mode .official-page-body {
+  height:100%; font-family:"FangSong","仿宋","STFangsong",serif;
+  font-size:var(--official-font-size); line-height:var(--official-line-height);
+}
+.official-preview-panel .official-html-mode .official-block {
+  margin:0; padding:0; white-space:pre-wrap; word-break:break-word;
+  text-indent:var(--official-indent); font-weight:400;
+  font-size:var(--official-font-size); line-height:var(--official-line-height);
+}
+.official-preview-panel .official-html-mode .official-document-title {
+  font-family:"SimSun","宋体","Songti SC",serif;
+  font-size:22pt; font-weight:700; line-height:var(--official-line-height);
+  text-indent:0; text-align:center; margin:0;
+}
+.official-preview-panel .official-html-mode .official-heading { margin:0; }
+.official-preview-panel .official-html-mode .official-level-1 {
+  font-family:"SimHei","黑体","Microsoft YaHei",sans-serif;
+}
+.official-preview-panel .official-html-mode .official-level-2 {
+  font-family:"KaiTi","楷体","Kaiti SC",serif;
+}
+.official-preview-panel .official-html-mode .official-recipient { text-indent:0; }
+.official-preview-panel .official-html-mode .official-signature,
+.official-preview-panel .official-html-mode .official-date {
+  text-align:right; text-indent:0;
+}
+.official-preview-panel .official-preview-pdf-toggle {
+  border:1px solid #cbd1d9; background:#fff; border-radius:5px;
+  padding:5px 10px; font-size:12px; color:#464f5b; cursor:pointer;
+}
+.official-preview-panel .official-preview-pdf-toggle[hidden] { display:none; }
+@media print {
+  .official-preview-panel .official-preview-scroll.official-html-mode { padding:0; overflow:visible; }
+  .official-preview-panel .official-html-mode .official-paper { box-shadow:none; }
+  .official-preview-panel .official-preview-pdf-toggle { display:none; }
+}

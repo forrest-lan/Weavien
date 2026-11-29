@@ -1,0 +1,7 @@
+.ofes-workspace-view[hidden]{display:none!important}
+.ofes-workspace-view{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:0;height:100%;box-sizing:border-box;background:var(--wv-ui-bg,#f6f7f9);color:var(--wv-ui-text,#242424);display:grid;grid-template-rows:auto minmax(0,1fr);font-family:var(--wv-ui-font,"Segoe UI",sans-serif)}
+.ofes-workspace-view-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:9px 18px;border-bottom:1px solid var(--wv-ui-border,#dfe3e8);background:var(--wv-ui-panel,#fff)}
+.ofes-workspace-view-head>div{display:flex;align-items:baseline;gap:12px}.ofes-workspace-view-head strong{font-size:14px}.ofes-workspace-view-head span{font-size:11px;color:var(--wv-ui-muted,#73808d)}
+.ofes-workspace-view-head button{width:30px;height:30px;border:1px solid var(--wv-ui-border,#dfe3e8);border-radius:var(--wv-radius-sm);background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.ofes-workspace-view-content{overflow:auto;padding:20px clamp(16px,3vw,42px) 36px}.ofes-workspace-view-content>.ofes-workbench{max-width:1320px;margin:0 auto}
+body[data-theme="dark"] .ofes-workspace-view{background:var(--wv-ui-bg,#1f2328)}

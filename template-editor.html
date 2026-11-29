@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weavien · 提示词模板</title><link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/ai.css">
+<style>
+#template-root{height:100%}
+.wv-standalone .ai-template-manager{display:flex !important}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{font:14px system-ui,sans-serif;background:var(--wv-ui-panel,#fff);color:var(--wv-ui-text,var(--wv-ui-text))}
+.ai-template-manager{height:100%;max-height:none;border:0;display:flex;flex-direction:column;padding:16px;overflow:hidden}
+.ai-template-manager-head{flex:none;margin-bottom:12px}.ai-template-manager-head strong{font-size:18px}
+.ai-template-manager-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px}
+.ai-template-list{max-height:none;overflow:auto}.ai-template-form{min-height:0;overflow:auto;padding:0 8px 12px 0;gap:12px}
+.ai-template-form input,.ai-template-form select,.ai-template-form textarea{font:inherit;width:100%;padding:8px;border:1px solid var(--wv-ui-border);border-radius:var(--wv-radius-xs);background:var(--wv-ui-panel);color:var(--wv-ui-text)}
+.ai-template-form input[type=checkbox]{width:auto}.ai-template-form textarea{min-height:180px;max-height:none;resize:vertical;line-height:1.5}
+button{font:inherit;padding:6px 10px;cursor:pointer;border:1px solid var(--wv-ui-border);border-radius:var(--wv-radius-xs);background:var(--wv-ui-bg-strong);color:var(--wv-ui-text)}
+.ai-template-form-actions{position:sticky;bottom:0;background:var(--wv-ui-panel,#fff);padding:8px 0}
+#template-status{min-height:24px;padding-top:8px;color:var(--wv-ui-accent);flex:none}
+@media(max-width:700px){.ai-template-manager-body{grid-template-columns:150px minmax(0,1fr);gap:10px}}
+</style><link rel="stylesheet" href="css/theme_visuals.css"></head><body class="wv-standalone"><div id="template-root"></div>
+<script>
+(() => {
+  const showFailure = error => {
+    const root = document.getElementById('template-root');
+    if (!root || root.querySelector('.ai-template-manager')) return;
+    const message = document.createElement('pre');
+    message.className = 'template-load-error';
+    message.textContent = '模板编辑器加载失败：' + (error?.message || error || '未知错误');
+    root.append(message);
+  };
+  window.addEventListener('error', event => showFailure(event.error || event.message));
+  window.addEventListener('unhandledrejection', event => showFailure(event.reason));
+})();
+</script>
+<script type="module" src="js/shell/template_editor_window.js"></script></body></html>

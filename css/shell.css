@@ -1,0 +1,677 @@
+/* Weavien product shell — quiet long-form writing chrome.
+   Visual direction: PyTypora's proven desktop layout + Grok-like typography density.
+   HARD BOUNDARY: never style editing-engine internals in this file. */
+:root {
+  /* Chrome is compressed to keep the writing surface dominant on every screen. */
+  
+  --wv-tabs-h: 30px;
+  --wv-header-h: 34px;
+  --wv-pane-heading-inset: 8px;
+  --wv-pane-control-size: 24px;
+  --wv-pane-icon-size: 15px;
+}
+
+#app-header,
+#app-statusbar,
+#sidebar,
+.app-menu-popup,
+.settings-overlay {
+  font-family: var(--wv-ui-font);
+  font-weight: var(--wv-ui-body-weight, 500);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+#app-header {
+  height: var(--wv-header-h);
+  min-height: var(--wv-header-h);
+  box-sizing: border-box;
+  padding: 0 8px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: 6px;
+  align-items: center;
+  position: relative;
+  background: var(--wv-header-bg, var(--wv-ui-bg-strong));
+  color: var(--wv-ui-text);
+  user-select: none;
+  z-index: 1000;
+}
+
+.titlebar-left,
+.titlebar-right,
+.app-brand,
+#app-menu {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.titlebar-left {
+  gap: 5px;
+}
+.titlebar-right { justify-content: flex-end; white-space: nowrap; }
+.titlebar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  color:var(--wv-ui-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-brand { gap: 5px; margin-right: 5px; }
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border-radius:var(--wv-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wv-ui-text-strong);
+  color: #fff;
+  font-family: var(--wv-ui-font-display);
+  font-weight: 720;
+  font-size: 12px;
+  letter-spacing: -.03em;
+}
+.brand-name {
+  font-family: var(--wv-ui-font-display);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: -.018em;
+  color: var(--wv-ui-text-strong);
+}
+#file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#disk-state { color: var(--wv-ui-muted); font-size: 11px; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+#disk-state[data-dirty="true"] { color: var(--wv-ui-warning); }
+.build-chip { color:var(--wv-ui-muted); font-size: 10px; letter-spacing: .018em; }
+
+.icon-btn,
+.menu-item > button {
+  border: 0;
+  background: transparent;
+  color:var(--wv-ui-muted);
+  cursor: pointer;
+  font: inherit;
+}
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius:var(--wv-radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover,
+.menu-item > button:hover,
+.menu-item > button[aria-expanded="true"] {
+  background: var(--wv-ui-hover);
+  color: var(--wv-ui-text-strong);
+}
+.icon-btn:focus-visible,
+.menu-item > button:focus-visible,
+.tab-btn:focus-visible,
+.sidebar-close:focus-visible {
+  outline: 2px solid rgba(50, 53, 58, .22);
+  outline-offset: 1px;
+}
+#app-menu { gap: 0; }
+.menu-item > button {
+  height: 26px;
+  padding: 0 8px;
+  border-radius:var(--wv-radius-xs);
+  font-size: 12.5px;
+  font-weight: 480;
+  letter-spacing: .005em;
+  transition: none;
+}
+.icon { position: relative; width: 13px; height: 13px; display: block; }
+.icon-sidebar { border: 1.5px solid currentColor; border-radius:var(--wv-radius-xs); }
+.icon-sidebar::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; border-left: 1.5px solid currentColor; }
+
+.app-menu-popup {
+  position: fixed;
+  min-width: 208px;
+  padding: 5px;
+  background:var(--wv-ui-panel);
+  border: 1px solid var(--wv-ui-border);
+  border-radius:var(--wv-radius-sm);
+  box-shadow: var(--wv-ui-shadow);
+  z-index: 5100;
+  /* Menu opening is input feedback, not decorative motion.  Avoid an entrance
+     animation and per-item transitions that made the popup feel delayed. */
+  animation: none;
+}
+.app-menu-popup button {
+  width: 100%;
+  min-height: 27px;
+  padding: 4px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border: 0;
+  border-radius:var(--wv-radius-xs);
+  background: transparent;
+  color:var(--wv-ui-text);
+  text-align: left;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 450;
+  cursor: pointer;
+}
+.app-menu-popup button { transition: none; }
+.app-menu-popup button:hover:not(:disabled) { background: var(--wv-ui-hover); color:var(--wv-ui-text); }
+.app-menu-popup button:disabled { color:var(--wv-ui-muted); cursor: default; }
+.app-menu-popup .menu-shortcut { color:var(--wv-ui-muted); font-size: 11px; }
+.app-menu-popup .menu-separator { height: 1px; margin: 5px 4px; background: var(--wv-ui-border-soft); }
+
+#app-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+  background: var(--wv-ui-workspace);
+}
+
+/* Sidebar is UI chrome. It may resize the workspace, never the editor's internal layout.
+   Its width is a shell length so the drag handle can change it without inline
+   styles: `.sidebar.collapsed` must keep winning over the expanded width. */
+.sidebar {
+  width: var(--wv-sidebar-width, 276px);
+  min-width: var(--wv-sidebar-width, 276px);
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background:var(--wv-ui-bg-strong);
+  transition: width .16s ease, min-width .16s ease, margin-left .16s ease;
+  z-index: 10;
+  overflow: hidden;
+}
+.sidebar.collapsed { width: 0; min-width: 0; margin-left: -1px; }
+.sidebar-head {
+  box-sizing: border-box;
+  height: var(--wv-tabs-h);
+  flex: 0 0 var(--wv-tabs-h);
+  padding-inline: var(--wv-pane-heading-inset);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--wv-ui-border);
+  background:var(--wv-ui-bg-strong);
+}
+.sidebar-tabs {
+  flex: 1;
+  display: flex;
+  height: 100%;
+}
+.tab-btn {
+  position: relative;
+  flex: 0 0 70px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color:var(--wv-ui-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 480;
+  cursor: pointer;
+  flex-basis: 66px;
+}
+.tab-btn:hover { color:var(--wv-ui-text); background: rgba(32, 34, 38, .035); }
+.tab-btn.active { color:var(--wv-ui-text); font-weight: 620; }
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--wv-ui-text);
+  border-radius: 2px 2px 0 0;
+}
+.sidebar-close {
+  width: var(--wv-pane-control-size);
+  height: var(--wv-pane-control-size);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+  border: 0;
+  border-radius:var(--wv-radius-sm);
+  background: transparent;
+  color:var(--wv-ui-muted);
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+.sidebar-close:hover { background: var(--wv-ui-hover); color:var(--wv-ui-text); }
+.sidebar-close .wv-icon { width:var(--wv-pane-icon-size); height:var(--wv-pane-icon-size); }
+.sidebar-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin-inline-end: 3px;
+  padding: 18px 12px 20px;
+  scrollbar-width: thin;
+}
+.sidebar-panel { display: none; }
+.sidebar-panel.active { display: block; }
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 7px 10px;
+  color:var(--wv-ui-muted);
+  font-size: 11px;
+  font-weight: 520;
+  letter-spacing: .03em;
+  margin-bottom: 12px;
+}
+.file-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 8px;
+  border: 0;
+  border-radius:var(--wv-radius-sm);
+  background: transparent;
+}
+.file-card:hover { background: rgba(32, 34, 38, .035); }
+.file-card-icon {
+  width: 31px;
+  height: 34px;
+  border-radius:var(--wv-radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:var(--wv-ui-bg-strong);
+  color:var(--wv-ui-muted);
+  font-family: var(--wv-ui-font-mono);
+  font-size: 9px;
+  font-weight: 650;
+}
+.file-card-body { min-width: 0; }
+.sidebar-file-name { max-width: 188px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color:var(--wv-ui-text); font-size: 12px; font-weight: 520; }
+.sidebar-file-path { max-width: 188px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color:var(--wv-ui-muted); font-size: 9.5px; }
+
+#editor-workspace {
+  --wv-paper-width: 1020px;
+  --wv-paper-side-gap: 48px;
+  --wv-paper-top-gap: 0px;
+  --wv-paper-bottom-gap: 0px;
+  /* Eye-comfortable warm paper instead of pure white; the workspace keeps a
+     quiet neutral so the writing surface stays the brightest plane. */
+  --wv-paper-bg: #fdfcf9;
+  --wv-paper-border: var(--wv-ui-border);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+  background: var(--wv-ui-workspace);
+}
+
+/* Document paper is shell-owned presentation only. It never participates in
+   editor hit-testing, selection, scrolling, measurement or coordinate math. */
+#editor-workspace::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: var(--wv-paper-top-gap);
+  bottom: var(--wv-paper-bottom-gap);
+  left: 50%;
+  width: min(var(--wv-paper-width), calc(100% - (2 * var(--wv-paper-side-gap))));
+  transform: translateX(-50%);
+  background: var(--wv-paper-bg);
+  border: 1px solid var(--wv-paper-border);
+  border-radius: 2px;
+  box-shadow:var(--wv-elevation-1);
+}
+
+#editor-shell {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+#app-statusbar {
+  height: 26px;
+  min-height: 26px;
+  box-sizing: border-box;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:var(--wv-ui-bg-strong);
+  border-top: 1px solid var(--wv-ui-border);
+  color:var(--wv-ui-muted);
+  /* Chrome text is expressed in rem so the OS/browser text-size preference and
+     the large-display rule above can actually reach it. */
+  font-size: 0.675rem;
+  user-select: none;
+}
+.status-left,.status-right { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.status-separator { width: 1px; height: 10px; background:var(--wv-ui-bg-strong); }
+#status { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#document-stats { color:var(--wv-ui-muted); font-variant-numeric: tabular-nums; }
+
+/* Settings shell — no editor internals. */
+.settings-overlay { position:fixed; inset:0; z-index:6500; display:flex; align-items:center; justify-content:center; background:rgba(28,31,36,.16); color:var(--wv-ui-text); }
+.settings-overlay[hidden] { display:none; }
+.settings-dialog { width:min(448px,calc(100vw - 32px)); background:var(--wv-ui-panel); border:1px solid var(--wv-ui-border); border-radius:var(--wv-radius-md); box-shadow:var(--wv-ui-shadow); overflow:hidden; }
+.settings-dialog > header { height:48px; padding:0 14px 0 16px; display:flex; align-items:center; justify-content:space-between; background:var(--wv-ui-panel); border-bottom:1px solid var(--wv-ui-border-soft); font-weight:620; }
+.settings-dialog > header button { width:28px; height:28px; border:0; border-radius:var(--wv-radius-sm); background:transparent; cursor:pointer; color:var(--wv-ui-muted); }
+.settings-dialog > header button:hover { background:var(--wv-ui-hover); color:var(--wv-ui-text); }
+.settings-body { padding:8px 16px 14px; }
+.settings-body label { min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:18px; border-bottom:1px solid var(--wv-ui-border); font-size:13px; color:var(--wv-ui-text); }
+.settings-body select,.settings-body input[type="color"] { min-height:32px; border:1px solid var(--wv-ui-border); border-radius:var(--wv-radius-sm); background:var(--wv-ui-panel); color:var(--wv-ui-text); font:inherit; }
+.settings-check input { width:16px; height:16px; }
+.settings-dialog > footer { padding:11px 14px 13px; display:flex; justify-content:flex-end; gap:7px; background:var(--wv-ui-bg-strong); border-top:1px solid var(--wv-ui-border-soft); }
+.settings-dialog > footer button { min-height:32px; padding:0 11px; border:0; border-radius:var(--wv-radius-sm); background:var(--wv-ui-bg-strong); color:var(--wv-ui-text); font:inherit; cursor:pointer; }
+.settings-dialog > footer button:hover { background:var(--wv-ui-bg-strong); color:var(--wv-ui-text); }
+
+/* Large displays: the writing column is capped, so without this the chrome would
+   stay at its laptop size on a 2560px screen. One conservative step, in em so it
+   still follows the author's own text size. */
+@media (min-width: 1800px) {
+  .menu-item > button { height: 26px; padding: 0 10px; font-size: 0.875rem; }
+  #app-statusbar { min-height: 28px; font-size: 0.6875rem; }
+}
+
+@media (max-width: 980px) {
+  .menu-item > button { padding: 0 7px; }
+  .sidebar { width: var(--wv-sidebar-width, 230px); min-width: var(--wv-sidebar-width, 230px); }
+  .app-menu-popup { min-width: 196px; }
+}
+
+/* Narrow windows: shell chrome yields width to the document surface. This is a
+   UI-chrome size change only; the paper and the editor content resolve their own
+   geometry. `.sidebar.collapsed` still wins, so the explicit toggle keeps
+   working at every width. */
+@media (max-width: 860px) {
+  :root { --wv-header-h: 32px; }
+  .icon-btn { width: 22px; height: 22px; }
+  .menu-item > button { height: 22px; padding: 0 6px; font-size: 12px; }
+  .build-chip { display: none; }
+  .document-tab { min-width: 92px; padding: 0 5px 0 9px; }
+  .document-tab-close { display: none; }
+  .document-tab[data-active="true"] .document-tab-close { display: inline-flex; }
+}
+@media (max-width: 780px) {
+  .sidebar { width: var(--wv-sidebar-width, 208px); min-width: var(--wv-sidebar-width, 208px); }
+}
+@media (max-width: 620px) {
+  .sidebar { width: var(--wv-sidebar-width, 176px); min-width: var(--wv-sidebar-width, 176px); }
+  .brand-name { display: none; }
+  .document-tab-list { gap: 0; }
+}
+
+/* Pane resizers — the only shell affordance that changes a dock's width.
+   They are separators, not editor surfaces: no document geometry is involved. */
+.pane-resizer {
+  flex: 0 0 5px;
+  align-self: stretch;
+  position: relative;
+  z-index: 30;
+  cursor: col-resize;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+}
+/* The handle after the navigation sidebar owns the left divider. The AI
+   handle only reserves the drag area; the AI panel paints its own edge. */
+.pane-resizer-right::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 1px;
+  background: var(--wv-shell-divider, var(--wv-ui-border));
+  transition: background .12s ease;
+}
+.pane-resizer-ai { position: relative; z-index: 131; }
+.pane-resizer-right:is(:hover, .dragging, :focus-visible)::after { background: var(--wv-ui-accent); }
+.pane-resizer-left { margin-right: 0; }
+.pane-resizer-right { margin-left: 0; }
+.sidebar.collapsed + .pane-resizer-right { display: none; }
+@media (max-width: 980px) { .pane-resizer-left { display: none; } }
+
+/* Document tabs — shell/session only. Each tab maps to a real Source store. */
+.document-tabs {
+  height: var(--wv-tabs-h);
+  min-height: var(--wv-tabs-h);
+  display: flex;
+  flex: none;
+  align-items: center;
+  background:var(--wv-ui-bg-strong);
+  border-bottom: 1px solid var(--wv-ui-border);
+  font-family: var(--wv-ui-font);
+  user-select: none;
+}
+.document-tab-list {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.document-tab-list::-webkit-scrollbar { display: none; }
+.document-tab {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 92px;
+  max-width: 210px;
+  height: 100%;
+  padding: 0 6px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-right: 1px solid var(--wv-ui-border);
+  background: transparent;
+  color:var(--wv-ui-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: default;
+}
+.document-tab:hover { background:var(--wv-ui-hover); color:var(--wv-ui-text); }
+.document-tab.active { background:var(--wv-ui-panel); color:var(--wv-ui-text); }
+.document-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background:var(--wv-ui-panel);
+}
+.document-tab-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.document-tab-dirty { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--wv-ui-warning); opacity: 0; }
+.document-tab[data-dirty="true"] .document-tab-dirty { opacity: 1; }
+.document-tab-close {
+  opacity: 0;
+  flex: none;
+  width: 18px; height: 18px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius:var(--wv-radius-xs); background: transparent;
+  color:var(--wv-ui-muted); font: inherit; font-size: 13px; line-height: 1;
+  cursor: pointer;
+}
+.document-tab-close:hover { background: var(--wv-ui-hover); color:var(--wv-ui-text); }
+.document-tab.active .document-tab-close,
+.document-tab:hover .document-tab-close,
+.document-tab:focus-within .document-tab-close { opacity: 1; }
+.document-tab:focus-visible,
+.document-tab-close:focus-visible,
+.document-tab-new:focus-visible { outline: 1px solid var(--wv-ui-accent); outline-offset: -3px; }
+.document-tab-spacer { flex: 1 1 0; }
+.document-tab-new {
+  flex: none;
+  width: 30px;
+  border: 0;
+  background: transparent;
+  color:var(--wv-ui-muted);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.document-tab-new:hover { background: var(--wv-ui-hover); color:var(--wv-ui-text); }
+.panel-action {
+  border: 0;
+  padding: 2px 4px;
+  border-radius:var(--wv-radius-xs);
+  background: transparent;
+  color:var(--wv-ui-muted);
+  font: inherit;
+  font-size: 0.594rem;
+  cursor: pointer;
+}
+.panel-action:hover { background: var(--wv-ui-hover); color:var(--wv-ui-muted); }
+body[data-theme="dark"] .document-tabs { background:var(--wv-ui-bg); border-color:var(--wv-ui-border); }
+body[data-theme="dark"] .document-tab { border-color:var(--wv-ui-border); color:var(--wv-ui-muted); }
+body[data-theme="dark"] .document-tab.active { background:var(--wv-ui-workspace); color:var(--wv-ui-text); }
+body[data-theme="dark"] .document-tab.active::after { background:var(--wv-ui-workspace); }
+
+
+/* Current working directory — shell only; filesystem authority stays in Python Runtime. */
+.workspace-folder { margin-bottom: 12px; }
+.workspace-folder-row { display:flex; align-items:center; gap:6px; }
+.workspace-folder-path { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--wv-ui-muted); font-size:0.625rem; }
+.workspace-file-list { display:flex; flex-direction:column; gap:1px; margin-top:5px; }
+.workspace-file-item { width:100%; border:0; background:transparent; border-radius:var(--wv-radius-sm); padding:6px 7px; text-align:left; color:var(--wv-ui-muted); font:inherit; font-size:0.6875rem; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.workspace-file-item:hover { background:var(--wv-ui-hover); color:var(--wv-ui-text); }
+.workspace-file-item.active { background:var(--wv-ui-active); color:var(--wv-ui-text-strong); }
+.workspace-file-item:focus-visible { outline:2px solid var(--wv-ui-accent); outline-offset:-2px; }
+.workspace-file-item[data-dirty="true"]::after { content:""; display:inline-block; width:6px; height:6px; margin-left:7px; border-radius:50%; background:var(--wv-ui-muted); }
+.workspace-folder-actions { display:flex; gap:2px; flex:none; }
+
+/* Nested File > Open Recent, owned by the Shell menu. */
+.app-menu-popup .menu-submenu-popup { position:absolute; min-width:220px; max-width:min(360px,75vw); max-height:min(72vh,580px); overflow:auto; padding:5px; background:var(--wv-ui-panel,#fff); border:1px solid var(--wv-ui-border); border-radius:var(--wv-radius-sm); box-shadow:var(--wv-elevation-2); z-index:1; }
+.app-menu-popup .menu-submenu-arrow { margin-left:auto; font-size:17px; color:var(--wv-ui-muted); }
+.app-menu-popup .menu-submenu-popup button { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; }
+
+body:not([data-theme="dark"]) #app-header { background:var(--wv-ui-panel); }
+
+body:not([data-theme="dark"]) #app-statusbar { background:var(--wv-ui-bg); }
+
+body:not([data-theme="dark"]) .sidebar { background:var(--wv-ui-bg); }
+
+body:not([data-theme="dark"]) .sidebar-head { background:var(--wv-ui-bg); }
+
+body:not([data-theme="dark"]) .document-tabs { background:var(--wv-ui-bg); }
+
+body:not([data-theme="dark"]) #editor-workspace { --wv-paper-bg: #fff; --wv-paper-border: var(--wv-ui-border); }
+
+#app-menu .menu-item > button { border-radius:var(--wv-radius-sm); }
+
+
+/* Theme palette belongs exclusively to themes.css. */
+/* Folder search is transient shell UI; editor rendering remains adapter-owned. */
+.folder-search-dialog { width: min(720px, 85vw); max-height: 80vh; padding: 18px; border: 1px solid var(--wv-ui-border-soft); border-radius:var(--wv-radius-sm); background: var(--wv-ui-panel); color: var(--wv-ui-text); }
+.folder-search-dialog form { display: flex; justify-content: space-between; align-items: center; }
+.folder-search-dialog label { display: block; margin: 12px 0; }
+.folder-search-dialog textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; }
+.folder-search-scope { overflow-wrap: anywhere; margin: 10px 0; }
+.folder-search-status { margin: 12px 0; }
+.folder-search-results { max-height: 45vh; overflow: auto; }
+.folder-search-result { display: block; width: 100%; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 4px; }
+
+/* Render layout preferences belong to the settings dialog, not CM geometry. */
+.settings-render-custom[hidden] { display: none !important; }
+.settings-render-custom { display: grid; gap: 8px; padding: 8px 0 10px 12px; border-left: 2px solid var(--wv-ui-border-soft, #ddd); }
+.settings-render-custom label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.settings-render-custom input { width: 96px; }
+
+/* The document tab is the single visible file-name surface; disk state remains in the header. */
+#file-name[hidden] { display:none !important; }
+
+/* Workbenches are first-class closable tabs in the editor content column.
+   They never overlay or replace either navigation sidebar. */
+#editor-workspace[hidden] { display: none !important; }
+#app-main > .daily-workbench,
+#app-main > .ofes-workspace-view { flex: 1 1 0; min-width: 0; min-height: 0; }
+.document-tab.workbench-tab { min-width: 112px; }
+.document-tab.workbench-tab .document-tab-name { flex: 1; }
+.document-tab.workbench-tab.active { font-weight: 600; }
+
+/* Settings structure: bounded dialog, stable columns, independently scrolling body. */
+.settings-overlay { padding:20px; box-sizing:border-box; }
+.settings-dialog { width:min(600px,100%); max-height:calc(100dvh - 40px); display:flex; flex-direction:column; }
+.settings-dialog > header, .settings-dialog > footer { flex:none; }
+.settings-body { overflow:auto; min-height:0; }
+.settings-body > label { display:grid; grid-template-columns:minmax(140px,1fr) minmax(0,260px); gap:20px; }
+.settings-body select { width:100%; min-width:0; }
+.settings-body input[type="number"] { width:84px; box-sizing:border-box; justify-self:end; }
+.settings-body input[type="checkbox"] { justify-self:end; width:16px; height:16px; }
+.settings-theme-custom { display:grid; grid-template-columns:1fr auto; gap:8px; padding:12px 0; }
+.settings-theme-custom > span, .settings-theme-custom > small { grid-column:1/-1; min-width:0; overflow-wrap:anywhere; }
+@media(max-width:520px) {
+ .settings-overlay { padding:12px; }
+ .settings-dialog { max-height:calc(100dvh - 24px); }
+ .settings-body > label { grid-template-columns:minmax(0,1fr); gap:8px; padding:10px 0; }
+ .settings-body > .settings-check { grid-template-columns:minmax(0,1fr) auto; }
+}
+
+/* Chrome hierarchy: page tabs above workspace, local views inside their panels. */
+.document-tabs { box-sizing:border-box; padding:0 6px; gap:2px; }
+.document-tab-list { gap:2px; padding-top:3px; }
+.document-tab { min-width:112px; max-width:230px; padding:0 7px 0 10px; gap:7px; box-sizing:border-box; }
+.document-tab-icon { display:inline-flex; flex:none; align-items:center; }
+.document-tab-close { width:22px; height:22px; padding:3px; }
+.document-tab-dirty { display:none; }
+.document-tab[data-dirty="true"] .document-tab-dirty { display:block; }
+.document-tab-new { width:28px; height:28px; align-self:center; display:inline-flex; align-items:center; justify-content:center; padding:5px; }
+.sidebar-tabs { gap:0; min-width:0; }
+.sidebar-tabs > .tab-btn { flex:0 1 auto; min-width:48px; padding-inline:10px; }
+.plugin-tab-host { flex:0 1 auto; min-width:0; }
+.plugin-tab-close { display:inline-flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; padding:4px; }
+@media(max-width:700px) {
+ .document-tab { min-width:100px; max-width:180px; }
+ .document-tab.active .document-tab-close, .document-tab:focus-within .document-tab-close { display:inline-flex; }
+}
+
+.workbench-column { display:flex; flex:1 1 0; flex-direction:column; min-width:0; min-height:0; }
+.workbench-column > .daily-workbench { flex:1 1 0; min-height:0; }
+
+#window-controls[hidden] { display: none; }
+#window-controls { display: flex; align-self: stretch; margin-left: 5px; }
+#app-header.integrated-titlebar { padding-right: 0; }
+.integrated-titlebar .titlebar-right { align-self: stretch; }
+#window-controls button {
+  width: 40px; padding: 0; border: 0; background: transparent;
+  display:grid; place-items:center;
+  color: var(--wv-ui-text); font: 16px "Segoe UI", sans-serif;
+}
+#window-controls button:hover { background: var(--wv-ui-hover); }
+#window-controls button[data-window-action="close"]:hover { background: #c42b1c; color: white; }
+#window-controls button:focus-visible { outline: 2px solid var(--wv-ui-accent); outline-offset: -3px; }
+@media (max-width: 800px) {
+  #window-controls button { width: 30px; }
+}
+
+.window-top-resize { position:absolute; inset:0 0 auto; height:4px; z-index:2; cursor:ns-resize; }
+.window-maximized .window-top-resize { display:none; }
+
+.wv-markdown-preview { width:min(92vw, 1100px); height:90vh; padding:0; border:1px solid var(--wv-ui-border); border-radius:8px; background:var(--wv-ui-panel); color:var(--wv-ui-text); }
+.wv-markdown-preview[open] { display:flex; flex-direction:column; }
+.wv-markdown-preview header { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; }
+.wv-markdown-preview p { padding:0 14px; }
+.wv-markdown-preview iframe { width:100%; flex:1; min-height:0; border:0; }

@@ -1,0 +1,314 @@
+/* Weavien document theme — long-form reading comfort.
+   Scope: Presentation renderer classes and document-surface variables only.
+   HARD BOUNDARY: never style CodeMirror internals, line boxes, cursor,
+   selection, scrolling, viewport, or measurement surfaces here. */
+
+#editor-shell {
+  --wv-doc-font: Inter, "Segoe UI Variable Text", "SF Pro Text", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  --wv-doc-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  /* Conversation-comfort ink: near-black without pure black, warm-neutral
+     surfaces, and one calm blue for references. */
+  --wv-doc-text: #33353b;
+  --wv-doc-heading: #22242a;
+  --wv-doc-muted: #767c85;
+  --wv-doc-subtle: #9ba1a9;
+  --wv-doc-border: #e6e4de;
+  --wv-doc-border-strong: #d8d5ce;
+  --wv-doc-soft: #f7f6f3;
+  --wv-doc-soft-strong: #f1f0ec;
+  --wv-doc-link: #2f6bb0;
+  --wv-doc-code: #3a3d44;
+  --wv-doc-quote: #575d66;
+  --wv-doc-accent: #4d525a;
+  color: var(--wv-doc-text);
+}
+
+/* Core document typography is expressed through Presentation-owned classes.
+   Font sizes intentionally stay close to the existing geometry so CM remains
+   free to measure native lines without CSS tricks. */
+.weavien-structure,
+.wv-paragraph,
+.wv-list-item,
+.wv-blockquote,
+.wv-callout,
+.wv-link-definition,
+.wv-footnote-definition {
+  font-family: var(--wv-doc-font);
+  color: var(--wv-doc-text);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wv-paragraph {
+  color: var(--wv-doc-text);
+  font-weight: 400;
+  letter-spacing: .002em;
+}
+
+.wv-heading {
+  color: var(--wv-doc-heading);
+  font-family: var(--wv-doc-font);
+  font-weight: 640;
+  letter-spacing: -.018em;
+}
+.wv-heading-1 { font-size: 1.38em; font-weight: 670; }
+.wv-heading-2 { font-size: 1.23em; font-weight: 650; }
+.wv-heading-3 { font-size: 1.13em; font-weight: 635; }
+.wv-heading-4 { font-size: 1.06em; font-weight: 615; }
+.wv-heading-5 { font-size: 1.03em; font-weight: 600; color: #474b51; }
+.wv-heading-6 { font-size: 1em; font-weight: 600; color: #60656d; }
+
+.wv-strong {
+  color: #292b2f;
+  font-weight: 650;
+}
+.wv-emphasis {
+  color: #3e4248;
+  font-style: italic;
+}
+.wv-strikethrough {
+  color: #848a92;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #9ca2aa;
+}
+
+.wv-link,
+.wv-autolink {
+  color: var(--wv-doc-link);
+  text-decoration-color: rgba(49, 95, 150, .34);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.wv-link-definition {
+  color: var(--wv-doc-muted);
+  font-size: .94em;
+}
+
+.wv-code-inline {
+  font-family: var(--wv-doc-mono);
+  font-size: .90em;
+  color: #4b4f56;
+  background: #f5f4f0;
+  border: 1px solid #eae8e2;
+  border-radius: 4px;
+}
+.wv-code-block,
+.wv-mermaid {
+  font-family: var(--wv-doc-mono);
+  font-size: .91em;
+  color: var(--wv-doc-code);
+  background: #f7f6f2;
+}
+/* Diagram source is still source, but it is not a code listing: a faint violet
+   cast marks it without moving a single character. */
+.wv-mermaid { background: #f6f4fb; }
+
+/* Live fenced-code colouring. Token classes share a theme-variable palette. */
+#editor-shell {
+  --wv-code-comment: #7c8698; --wv-code-string: #2f7d4f;
+  --wv-code-number: #b1560f; --wv-code-keyword: #8b3fa8;
+  --wv-code-type: #2f6bb0; --wv-code-function: #1f6fbf;
+  --wv-code-operator: #6b7280; --wv-code-tag: #b03a3a;
+  --wv-code-attribute: #2f7d6b; --wv-code-selector: #7a5af8;
+}
+.wv-syntax-comment,.wv-syntax-meta { color: var(--wv-code-comment); }
+.wv-syntax-string,.wv-syntax-inserted { color: var(--wv-code-string); }
+.wv-syntax-number,.wv-syntax-literal { color: var(--wv-code-number); }
+.wv-syntax-keyword { color: var(--wv-code-keyword); }
+.wv-syntax-type,.wv-syntax-property { color: var(--wv-code-type); }
+.wv-syntax-function { color: var(--wv-code-function); }
+.wv-syntax-operator,.wv-syntax-punctuation { color: var(--wv-code-operator); }
+.wv-syntax-tag,.wv-syntax-deleted { color: var(--wv-code-tag); }
+.wv-syntax-attribute { color: var(--wv-code-attribute); }
+.wv-syntax-selector { color: var(--wv-code-selector); }
+/* The colour theme darkens the code surface a little; the token hues are the
+   same vocabulary, tuned for that background. */
+
+
+.wv-blockquote {
+  color: #5d636c;
+  border-left-color: #d1d5da;
+  background: linear-gradient(90deg, rgba(80, 86, 94, .028), transparent 66%);
+}
+
+.wv-callout {
+  color: #40444a;
+  background: rgba(64, 68, 74, .045);
+  border-radius: 5px;
+}
+.wv-callout[data-variant="note"],
+.wv-callout[data-variant="info"] {
+  color: #3e5369;
+  background: rgba(65, 105, 145, .055);
+}
+.wv-callout[data-variant="warning"],
+.wv-callout[data-variant="important"] {
+  color: #6e5432;
+  background: rgba(147, 103, 47, .06);
+}
+
+.wv-list-item {
+  color: var(--wv-doc-text);
+  font-weight: 400;
+}
+/* Decorative Source-space mark, not a CM layout override. Normal GFM lists
+   use two Source spaces per nesting level; expand only their *visual* advance
+   so the reading hierarchy is clear. CM measures the decorated text itself. */
+.wv-list-indent-spaces {
+  letter-spacing: .5em;
+}
+.wv-task-checkbox {
+  border-color: #a8adb4;
+  border-radius: 4px;
+  color: #464a50;
+  background: #fff;
+}
+.wv-task-checkbox[aria-checked="true"] {
+  border-color: #6c727a;
+  background: #eceef0;
+}
+
+.wv-footnote-reference {
+  color: #68717c;
+  font-weight: 620;
+}
+.wv-footnote-definition {
+  color: #717780;
+  font-size: .94em;
+}
+
+.wv-thematic-break {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(50% - .5px),
+    #d9dde2 50%,
+    transparent calc(50% + .5px)
+  );
+}
+.wv-thematic-break:hover {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(50% - .5px),
+    #b8bec6 50%,
+    transparent calc(50% + .5px)
+  );
+}
+
+.wv-image {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(20, 24, 31, .06), 0 8px 28px rgba(20, 24, 31, .055);
+}
+.wv-image-fallback {
+  color: #777e87;
+  border-color: #c9cdd3;
+  background: #fafafa;
+}
+
+.wv-math-view {
+  color: #282b30;
+}
+.wv-math-block {
+  scrollbar-color: #d0d4d9 transparent;
+}
+
+.wv-table {
+  color: #34373c;
+  background: #fffefb;
+  border-color: var(--wv-doc-border);
+}
+.wv-table th,
+.wv-table td {
+  border-color: #e6e3dd;
+}
+.wv-table th {
+  color: #30343a;
+  background: #f8f7f3;
+  font-weight: 640;
+}
+.wv-table tbody tr:nth-child(even) td {
+  background: #fdfcf9;
+}
+
+.wv-mindmap-view {
+  border-color: #e1e4e8;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 24, 31, .025);
+}
+.wv-mindmap-node rect {
+  fill: #fafbfc;
+  stroke: #d9dde2;
+}
+.wv-mindmap-node.is-root rect {
+  fill: #f1f3f5;
+  stroke: #c4c9cf;
+}
+.wv-mindmap-edge { stroke: #cbd0d6; }
+.wv-mindmap-label {
+  fill: #33373d;
+  font-family: var(--wv-doc-font);
+}
+
+/* Temp views are editing accessories, but remain inside Presentation/Interface.
+   Keep them visually quiet so they do not compete with the document. */
+.wv-temp-inline {
+  border-color: #dde1e5;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(24, 28, 34, .055);
+}
+.wv-temp-header,
+.wv-temp-footer { background: #fafafa; }
+.wv-temp-badge {
+  background: #eef0f2;
+  color: #69717b;
+}
+.wv-temp-button {
+  border-color: #d4d8dd;
+  border-radius: 7px;
+  color: #454a51;
+}
+.wv-temp-button.is-primary {
+  border-color: #4f555d;
+  background: #4f555d;
+  color: #fff;
+}
+
+/* Alpha14.8.41: Table/Mindmap editing accessories keep the document's visual
+   register. The table edge action popover leaves the paper,
+   so it borrows the shell palette rather than the document palette. */
+.wv-mindmap-temp-hint {
+  color: #7c848f;
+}
+.wv-table-edge-menu {
+  border-color: #dfe3e8;
+  color: #33373d;
+}
+.wv-table-edge-menu-item:hover:not(:disabled) { background: #f3f5f8; }
+.wv-table-edge-menu-separator { background: #ebedf0; }
+.wv-mindmap-temp-stage:focus-visible { outline-color: rgba(64, 92, 140, .22); }
+.wv-mindmap-toggle text { fill: #8a9099; }
+
+/* Mermaid editor projection. No CM-internal selectors or geometry overrides. */
+.wv-mermaid-editor-view {
+  width: 100%; min-height: 0; padding: 5px 8px;
+  border: 1px solid var(--wv-doc-border); border-radius: 10px;
+  background: #fff; cursor: pointer; box-sizing: border-box;
+}
+.wv-mermaid-editor-frame {
+  display: block; width: 100%; height: auto; min-height: 0; max-height: var(--wv-render-mermaid-max-height, 480px); max-width: 100%;
+  border: 0; background: #fff; pointer-events: none;
+}
+.wv-mermaid-editor-frame.is-fallback-height { height: var(--wv-render-mermaid-height, 260px); }
+.wv-mermaid-editor-view .wv-mermaid-source-fallback { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Readable selection inside syntax-highlighted code and blockquote marks.
+   Only visual paint: selection/caret geometry remains entirely CM6-owned. */
+.wv-readable-selection {
+  background-color: rgba(55, 135, 225, .38) !important;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

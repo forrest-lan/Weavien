@@ -1,0 +1,12 @@
+/* GENERATED from weavien/product_plugins/official_resources/layout.json; do not edit by hand. */
+:root {
+  --official-page-width: 210mm;
+  --official-page-height: 297mm;
+  --official-top-margin: 37mm;
+  --official-bottom-margin: 35mm;
+  --official-left-margin: 28mm;
+  --official-right-margin: 26mm;
+  --official-font-size: 16pt;
+  --official-line-height: 28pt;
+  --official-indent: 2em;
+}

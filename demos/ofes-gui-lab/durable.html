@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weavien · OFES Durable Autonomy Lab</title>
+<link rel="stylesheet" href="./durable.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">W</span><span>WEAVIEN <i>/ OFES LAB</i></span></div>
+  <div class="build">2.1.2 · DURABLE AUTONOMY</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">可观察 · 可复现 · 隔离运行</div>
+    <h1>自治运行实验室</h1>
+    <p>直接调用 Python OFES 实现，执行持久化、防重放、快照认证与跨进程并发实验。不是模拟动画，也不连接用户文档。</p>
+    <div class="hero-actions">
+      <button id="run" class="primary">运行全部实验 <span>→</span></button>
+      <span id="state" class="state">等待运行</span>
+    </div>
+  </section>
+  <section class="summary">
+    <div class="metric"><span>测试总数</span><strong id="total">—</strong></div>
+    <div class="metric"><span>通过</span><strong id="passed" class="green">—</strong></div>
+    <div class="metric"><span>失败</span><strong id="failed" class="red">—</strong></div>
+    <div class="metric"><span>耗时</span><strong id="elapsed">—</strong></div>
+  </section>
+  <section class="section-head"><div><div class="eyebrow">LIVE TEST RESULTS</div><h2>测试记录</h2></div><span id="run-id">尚未执行</span></section>
+  <section id="results" class="results">
+    <div class="empty"><div class="empty-icon">◎</div><strong>尚未运行实验</strong><p>点击「运行全部实验」，Python 将在隔离临时目录中执行五项真实测试。</p></div>
+  </section>
+  <section class="notes">
+    <h3>本轮验证范围</h3>
+    <div class="note-grid">
+      <div><b>01 · 持久化检查点</b><span>重建 Store 后检查高水位是否保留</span></div>
+      <div><b>02 · 旧快照防重放</b><span>验证较旧序号无法覆盖最新状态</span></div>
+      <div><b>03 · HMAC 篡改检测</b><span>同步改写摘要仍无法伪造认证</span></div>
+      <div><b>04 · 元数据完整性</b><span>拒绝不完整的新格式身份信息</span></div>
+      <div><b>05 · 跨进程并发</b><span>四个独立 OS 进程竞争分配序号</span></div>
+    </div>
+  </section>
+  <footer><span>OFES 是自治单元与关系治理机制，不是中央管理者。</span><span>所有实验使用临时目录与合成数据。</span></footer>
+</main>
+<script src="./durable.js"></script>
+</body></html>

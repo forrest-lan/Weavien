@@ -1,0 +1,85 @@
+# Local environments and generated output
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+release/
+*.egg-info/
+# Private runtime data and model weights
+/knowledge/
+*.sqlite3*
+*.db
+*.gguf
+*.log
+.env
+.env.*
+!.env.example
+config/ai.json
+config/ai_templates.json
+settings.json
+workspace.json
+workspace-recovery.json
+/.weavien/
+.vscode/
+.idea/
+
+node_modules/
+
+# Local development harness and transient IDE state
+.dsh
+# User workspaces and machine-specific application state
+data/
+release-inputs/
+settings.json
+workspace-recovery.json
+plugin-settings.json
+config/ai.json
+config/ai_templates.json
+
+# Release/build outputs and frozen binaries
+release/
+dist/
+build/
+*.exe
+*.dll
+*.pyd
+*.so
+*.dylib
+
+# Databases, models, logs, keys and caches
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.gguf
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+logs/
+cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Temporary/verification artifacts
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+.DS_Store
+website/screenshots/
+taskbar-runtime-check*.png
+RELEASE_BLOCKERS.md
+WEBSITE_BUILD_REPORT.md
+DOCUMENTATION_INTEGRATION_REPORT.md
+WEAVIEN_RELEASE_PREPARATION_REPORT.md
+# Local historical reports and transient release audits
+WEAVIEN_2.0_RELEASE_REPORT.md
+P5_*.md
+docs/P5_*.md

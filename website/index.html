@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<meta name="description" content="Weavien 2.0：面向专业文档工作的本地优先 Markdown 工作空间。">
+<title>Weavien 2.0 — 让文档工作自然发生</title>
+<style>
+:root{--ink:#17243a;--muted:#64748b;--blue:#2878e8;--line:#dce5f1;--navy:#101a2c;--paper:#f6f9fd;font-family:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);line-height:1.65}a{text-decoration:none;color:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.mark{width:38px;height:38px;flex:none}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:780;letter-spacing:-.5px}.links{display:flex;align-items:center;gap:26px;color:#586982;font-size:14px}.links a:hover{color:var(--blue)}.navbtn{background:var(--navy);color:#fff;padding:10px 17px;border-radius:30px}
+.hero{background:radial-gradient(ellipse at 80% 20%,#d5e6ff 0,transparent 36%),linear-gradient(135deg,#f4f8ff,#eaf2ff 60%,#f8fbff)}.hero-grid{min-height:640px;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;padding:70px 0 80px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #cbdcf5;border-radius:30px;color:#285c9e;background:#ffffffa8;font-size:13px;font-weight:700}.dot{width:7px;height:7px;background:#2878e8;border-radius:50%;box-shadow:0 0 0 4px #d8e9ff}h1{font-size:clamp(42px,5.2vw,66px);line-height:1.12;letter-spacing:-2px;margin:24px 0 20px}h1 em{font-style:normal;color:var(--blue)}.lead{font-size:18px;color:#53647d;line-height:1.85;max-width:590px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:12px;font-weight:700;font-size:14px}.primary{background:var(--blue);color:#fff;box-shadow:0 9px 22px #2878e833}.secondary{background:#fff;border:1px solid #d6e1ef;color:#243650}.micro{margin-top:17px;color:#75849a;font-size:13px}
+.visual{min-height:410px;display:grid;place-items:center;position:relative}.glow{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,#c6ddff,transparent 70%)}.window{position:relative;width:min(100%,535px);background:#fff;border:1px solid #d4dfed;border-radius:17px;overflow:hidden;box-shadow:0 32px 80px #23437030;transform:perspective(1100px) rotateY(-6deg)}.bar{height:48px;background:#eaf0f8;border-bottom:1px solid #d8e1ed;display:flex;align-items:center;padding:0 16px;gap:8px;font-size:13px;font-weight:750}.bar .mark{width:24px;height:24px}.menu{margin-left:18px;display:flex;gap:17px;font-size:11px;color:#53647b;font-weight:400}.screen{height:290px;display:grid;grid-template-columns:112px 1fr;background:#f7f9fc}.side{background:#f0f4fa;border-right:1px solid #dce5ef;padding:18px 12px}.pill{height:8px;border-radius:8px;background:#d3deec;margin-bottom:17px}.pill.active{width:70%;background:#4a8eea}.paper{margin:18px;background:#fff;border:1px solid #e4eaf2;border-radius:10px;padding:22px}.tag{font-size:9px;letter-spacing:1.3px;color:#73839a;font-weight:800}.paper h3{font-size:23px;line-height:1.35;margin:12px 0}.paper p{font-size:11px;color:#718097}.line{height:7px;border-radius:6px;background:#e9eef5;margin-top:12px;width:90%}.line.short{width:58%}.ai{position:absolute;right:-5px;bottom:0;width:195px;padding:16px;background:#fff;border:1px solid #dce5f0;border-radius:14px;box-shadow:0 18px 45px #1b365c26;font-size:11px}.ai strong{font-size:13px}.chip{display:inline-block;background:#eaf2ff;color:#2866b4;padding:5px 8px;border-radius:7px;margin-top:9px}
+section{padding:88px 0}.kicker{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--blue)}h2{font-size:clamp(30px,3.6vw,43px);letter-spacing:-1px;line-height:1.22;margin:12px 0 14px}.sub{font-size:16px;color:var(--muted);max-width:720px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:38px}.card{padding:25px;border:1px solid var(--line);border-radius:16px;background:#fff;min-height:205px}.ico{width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#2878e8;display:grid;place-items:center;font-size:20px;margin-bottom:17px}.card h3{font-size:17px;margin:0 0 8px}.card p{font-size:14px;color:#66768d;line-height:1.8;margin:0}.principles{background:var(--paper)}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:34px}.principle{padding:21px;background:#fff;border:1px solid #e4eaf2;border-radius:13px}.principle b{display:block;margin-bottom:6px}.principle span{font-size:13px;color:#718097}.workflow{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.steps{display:grid;gap:15px}.step{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}.num{width:30px;height:30px;flex:none;border-radius:9px;background:#eaf2ff;color:#2878e8;display:grid;place-items:center;font-weight:800}.step p{margin:3px 0 0;color:#718097;font-size:14px}.open{background:#eef4fc}.open-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.open-card{padding:27px;border:1px solid #dce6f2;border-radius:17px;background:#fff}.open-card ul{padding-left:20px;color:#65758b;font-size:14px;line-height:2}.cta{background:var(--navy);color:#fff;text-align:center;padding:85px 0}.cta h2{max-width:760px;margin:12px auto 15px}.cta p{color:#bdcadd;max-width:630px;margin:0 auto 27px}.cta .secondary{background:transparent;color:#fff;border-color:#52637c}footer{background:#0b1423;color:#9aabc2;padding:25px 0;font-size:13px}.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footbrand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700}.footbrand .mark{width:27px;height:27px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:25px}.grid{grid-template-columns:repeat(2,1fr)}.four{grid-template-columns:repeat(2,1fr)}.workflow,.open-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}.nav{height:66px}.links{gap:12px}.links a:not(.navbtn){display:none}.hero-grid{padding:55px 0 65px}h1{letter-spacing:-1.5px}.lead{font-size:16px}.visual{min-height:300px}.window{transform:none}.screen{height:225px;grid-template-columns:80px 1fr}.paper{margin:11px;padding:14px}.paper h3{font-size:18px}.ai{width:155px;padding:12px;bottom:-5px}section{padding:65px 0}.grid{grid-template-columns:1fr}.card{min-height:0}.four{grid-template-columns:1fr 1fr}.foot{align-items:flex-start;flex-direction:column}}
+</style>
+<link rel="icon" href="assets/brand/weavien-app.ico?v=2">
+</head>
+<body>
+<header class="wrap nav">
+<a class="brand" href="#top"><img class="mark" src="assets/brand/weavien-mark.svg?v=2" alt="">Weavien</a>
+<nav class="links"><a href="docs/index.html">Docs</a><a href="#features">核心能力</a><a href="#workflow">工作方式</a><a href="#opensource">开源理念</a><a class="navbtn" href="#get-started">开始使用 ↗</a></nav>
+</header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap hero-grid">
+<div><div class="eyebrow"><span class="dot"></span>Weavien 2.0 · Markdown 桌面工作空间</div>
+<h1>让文档工作<br><em>自然地连接起来。</em></h1>
+<p class="lead">写作、资料管理、知识检索与 AI 协作，不必散落在多个工具之间。Weavien 以 Markdown 为核心，把日常文档工作组织在一个本地优先的工作空间里。</p>
+<div class="actions"><a class="btn primary" href="#get-started">了解与获取 Weavien →</a><a class="btn secondary" href="#features">探索核心能力</a></div>
+<div class="micro">面向专业文档工作者 · 本地优先 · 许可信息发布前确认</div></div>
+<div class="visual"><div class="glow"></div><div class="window"><div class="bar"><img class="mark" src="assets/brand/weavien-mark.svg?v=2" alt="">Weavien <div class="menu"><span>文件</span><span>编辑</span><span>格式</span><span>公文</span><span>帮助</span></div></div><div class="screen"><aside class="side"><div class="pill active"></div><div class="pill"></div><div class="pill"></div><div class="pill"></div></aside><div class="paper"><div class="tag">DAILY WORK BRIEFING</div><h3>今天，先理清思路。</h3><p>把资料、想法与下一步行动放在一起，让写作和工作自然衔接。</p><div class="line"></div><div class="line"></div><div class="line short"></div></div></div></div><div class="ai"><strong>✦　AI 助手</strong><p>结合当前文档与选中内容，协助整理、改写和继续写作。</p><span class="chip">由你确认，再应用</span></div></div>
+</div></section>
+<section id="features"><div class="wrap"><div class="kicker">ONE FOCUSED WORKSPACE</div><h2>不只是编辑器，<br>而是围绕文档展开的工作空间。</h2><p class="sub">从一份 Markdown 文档开始，把写作、资料、知识和辅助能力连接起来。工具为工作服务，内容始终由你掌握。</p>
+<div class="grid">
+<article class="card"><div class="ico">▤</div><h3>Markdown 优先写作</h3><p>以文件为中心组织内容，专注编辑、结构和表达。文档保持开放、可读、可迁移。</p></article>
+<article class="card"><div class="ico">▱</div><h3>工作空间与日常工作台</h3><p>围绕项目和日常任务管理文档，在多个 Markdown 文件之间切换，延续工作上下文。</p></article>
+<article class="card"><div class="ico">⌕</div><h3>个人知识检索</h3><p>从指定资料中建立索引、检索相关内容，并回到来源文档查看上下文与引用。</p></article>
+<article class="card"><div class="ico">✦</div><h3>AI 协作，而非接管</h3><p>让 AI 结合文档与选区提供润色、改写、总结和续写。修改结果由你确认后再应用。</p></article>
+<article class="card"><div class="ico">▦</div><h3>插件与扩展</h3><p>通过插件扩展工作能力，让不同工具围绕明确的功能边界协作，逐步形成可组合的工作流。</p></article>
+<article class="card"><div class="ico">⇩</div><h3>开放的文档与导出</h3><p>以常见文档格式和开放文件为基础，减少内容被单一平台锁定的风险。</p></article>
+</div></div></section>
+<section class="principles"><div class="wrap"><div class="kicker">DESIGNED AROUND YOUR WORK</div><h2>几个简单原则，决定产品如何工作。</h2><p class="sub">Weavien 不试图替你决定一切，而是提供可靠、可理解、可逐步扩展的工作环境。</p><div class="four">
+<div class="principle"><b>本地优先</b><span>让个人资料与工作内容留在可掌控的位置。</span></div><div class="principle"><b>Writing First</b><span>写作与内容是工作空间的中心。</span></div><div class="principle"><b>AI 协作</b><span>AI 提供建议，重要修改由用户确认。</span></div><div class="principle"><b>开放与可扩展</b><span>能力可以增加，工具之间保持清晰边界。</span></div>
+</div></div></section>
+<section id="workflow"><div class="wrap workflow"><div><div class="kicker">A NATURAL WORKFLOW</div><h2>从资料到表达，<br>让思考有迹可循。</h2><p class="sub">把分散的工作步骤放回同一个上下文中，减少来回切换，让注意力回到真正重要的内容。</p></div><div class="steps">
+<div class="step"><span class="num">01</span><div><b>打开你的工作空间</b><p>按项目或日常工作组织 Markdown 文档。</p></div></div>
+<div class="step"><span class="num">02</span><div><b>连接相关资料</b><p>选择知识来源，在写作时检索和引用已有材料。</p></div></div>
+<div class="step"><span class="num">03</span><div><b>与 AI 一起整理</b><p>围绕当前文档提出问题、润色段落或生成草稿。</p></div></div>
+<div class="step"><span class="num">04</span><div><b>由你确认并完成</b><p>检查建议、确认修改，保存为自己的文档。</p></div></div>
+</div></div></section>
+<section class="open" id="opensource"><div class="wrap open-grid"><div><div class="kicker">PROJECT &amp; COMMUNITY</div><h2>为文档工作持续探索。</h2><p class="sub">Weavien 致力于让文档、资料与日常工作自然衔接。公开源与下载信息将在授权与发布条件确认后更新。</p></div><div class="open-card"><h3>项目发布准备</h3><ul><li>桌面应用源码仓库正在准备。</li><li>开源许可尚未确定。</li><li>Windows 正式下载版本尚未发布。</li><li>文档与反馈入口见页面底部链接。</li></ul></div></div></section>
+<section class="cta" id="get-started"><div class="wrap"><div class="kicker" style="color:#8dbbff">START WITH YOUR DOCUMENTS</div><h2>把工具放在合适的位置，<br>把注意力留给工作本身。</h2><p>了解 Weavien 2.0，查看源码、获取版本，或加入项目讨论。让每一份文档都成为持续工作的起点。</p><div class="actions" style="justify-content:center">
+<!-- 发布前将 # 替换为真实 GitHub 地址 -->
+<a class="btn primary" href="downloads.html">下载 Weavien</a><a class="btn secondary" href="https://github.com/forrest-lan/Weavien" target="_blank" rel="noopener noreferrer">查看 GitHub 源码</a><a class="btn secondary" href="docs/index.html">使用说明</a>
+</div><div class="micro" style="color:#91a3bc">Windows 桌面应用 · Markdown-first · 本地优先</div></div></section>
+</main>
+<footer><div class="wrap foot"><div class="footbrand"><img class="mark" src="assets/brand/weavien-mark.svg?v=2" alt="">Weavien 2.0</div><div>开源 · 本地优先 · 为文档工作而设计</div><div><a href="#top">返回顶部 ↑</a></div></div></footer>
+</body></html>

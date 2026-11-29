@@ -1,0 +1,12 @@
+{
+  "page_width_mm": 210,
+  "page_height_mm": 297,
+  "top_margin_mm": 37,
+  "bottom_margin_mm": 35,
+  "left_margin_mm": 28,
+  "right_margin_mm": 26,
+  "body_font_pt": 16,
+  "line_height_pt": 28,
+  "body_font": "FangSong",
+  "first_line_indent_em": 2
+}

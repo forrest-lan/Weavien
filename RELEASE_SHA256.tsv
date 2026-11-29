@@ -1,0 +1,6 @@
+artifact	path	bytes	sha256
+Source candidate	release/Weavien-Final-Source.zip	12763937	2b32523cc22a9300553168be23d9c62ddc4c01a6126a3535f557d70c1cd47448
+Windows directory candidate	release/Weavien-2.0-Windows-x64.zip	246973897	8cc26ab33c4cf4e38e78442e3b3a09c2cf851aca76f813e69a626b7cc0bca4a0
+Original Windows archive (preserved)	release/Weavien-v1.0.0-Windows-x64.zip	246973897	8cc26ab33c4cf4e38e78442e3b3a09c2cf851aca76f813e69a626b7cc0bca4a0
+Original source archive (preserved)	release/Weavien-2.0-Final-Source.zip	13531440	5fb1ebf3db1b8e575a8233ed28366349766c596691bbfe11dbb982ecb41aa70e
+Windows EXE (unchanged)	dist/Weavien/Weavien.exe	21579684	1574e5ba60842de6cca0884a23a7b45563087025f84275bbb30bafba5ee9ba9c

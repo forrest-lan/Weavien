@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+  <rect width="640" height="220" rx="24" fill="#f4f6f8"/>
+  <path d="M86 152V68h22l30 48 30-48h22v84h-22V101l-30 46-30-46v51H86z" fill="#30343b"/>
+  <text x="220" y="112" font-family="system-ui, sans-serif" font-size="34" font-weight="650" fill="#30343b">Weavien</text>
+  <text x="220" y="148" font-family="system-ui, sans-serif" font-size="18" fill="#6f7680">Structured text · generic presentation</text>
+</svg>
