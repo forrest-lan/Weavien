@@ -1,6 +1,6 @@
 # Weavien 2.0 Public Preview 最终发布报告
 
-日期：2026-11-29（Asia/Shanghai）  
+日期：2026-11-29（Asia/Shanghai）
 发布类型：**Public Preview GitHub Pre-release**，不是稳定版或正式开源发行。Preview License 未修改。
 
 ## 发布入口与版本标识
