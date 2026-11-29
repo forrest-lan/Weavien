@@ -1,7 +1,7 @@
 # Weavien 2.0 — Final local handoff
 
 日期：2026-11-29（Asia/Shanghai）
-状态：本地发行材料整理完成；等待后续授权及远程发布决定。
+状态：源码仓库与新版官网已按 Public Preview 定位推送并上线；Windows 发行资产仍待单独发布。Preview License 保持不变，不宣称正式开源。
 
 ## 首选 Windows 候选
 
@@ -58,4 +58,17 @@
 
 ## 远程发布状态
 
-**未执行** GitHub 公开发布、推送、Tag、Release、附件上传或 Pages 更新。Preview License 保持不变，未作出自由修改或再分发承诺。以上材料代表本地准备及用户批准的候选状态，不代表 GitHub 远程发布完成。
+### 已完成
+
+- 源码仓库：[forrest-lan/Weavien](https://github.com/forrest-lan/Weavien)，Public，`main` 推送至 `8ba208d973a4a0eb024ba1c6e73c9f9d645e96e1`。该提交包含 Public Preview 发布材料及手机窄屏布局修正；无 force push。
+- 官网仓库：[forrest-lan/Weavien-Public-Homepage-flat](https://github.com/forrest-lan/Weavien-Public-Homepage-flat)，Pages 内容提交 `9d1d4cc4cde86ebeb88de9a0aa2b170123bb4c5e`，保留远程旧历史并以已验收新版页面作为当前网站内容。
+- GitHub Pages：[https://forrest-lan.github.io/Weavien-Public-Homepage-flat/](https://forrest-lan.github.io/Weavien-Public-Homepage-flat/)。最新 Pages workflow 成功；首页、下载页、文档页及三份用户文档在线返回正常。
+- Preview License 原样保留。公开仓库仅表示源码可见，不授予自由修改或再分发权利。
+
+### 尚未执行
+
+- 未创建 Git Tag 或 GitHub Release；未上传 Windows ZIP。首选 Slim-RC 仍为本地冻结候选，SHA-256 为 `DCD55A42F7CE5B5DF3E472BE4B7F79A8F28E1370DA13AAA4E5CF4D59757E2B96`；235.53 MiB 包仍为本地回退备份。
+- 云端 API 实测：BLOCKED；干净 Windows 机器测试：NOT TESTED。
+- 本次公开定位为 **Public Preview**，不是正式开源发布。
+
+完整在线检查和状态见 [WEAVIEN_GITHUB_PUBLISH_REPORT.md](WEAVIEN_GITHUB_PUBLISH_REPORT.md)。

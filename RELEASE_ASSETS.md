@@ -1,6 +1,6 @@
 # Weavien 2.0 — Local release assets
 
-The source repository and website are being published as a **Public Preview** under the existing Preview License. No Windows GitHub Release, version tag, or Windows package upload has been created. The Preview License remains unchanged and does not authorize unrestricted redistribution.
+The source repository and website have been published as a **Public Preview** under the existing Preview License. No Windows GitHub Release, version tag, or Windows package upload has been created. The Preview License remains unchanged and does not authorize unrestricted redistribution.
 
 Application version: **2.0**. The user has approved the 90.31 MiB Slim-RC as the preferred Windows release candidate for the following scope: Markdown editing, Workspace, Knowledge, document import, AI collaboration with undo, local GGUF inference, and Markdown internal links.
 
@@ -19,6 +19,6 @@ The Slim-RC is a PyInstaller one-folder distribution ZIP, not a standalone EXE. 
 - OFES is **out of scope** for this Windows release. This does not claim OFES implementation or acceptance is complete or passed.
 - Cloud API testing: **BLOCKED** because no real API credentials were supplied.
 - Clean Windows machine testing: **NOT TESTED**.
-- The local Preview License is retained. Public upload or release remains unauthorized until license terms are decided.
+- The Preview License is retained. The source and website are public as a Preview; Windows package upload and formal Release remain pending. No unrestricted modification or redistribution rights are granted.
 
 See `RELEASE_SHA256.tsv` for the local checksum inventory and `WEAVIEN_2.0_FINAL_HANDOFF.md` for the final handoff summary.
