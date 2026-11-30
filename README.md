@@ -62,9 +62,11 @@ Use `build_windows.bat` on Windows. Create a fresh environment from [requirement
 
 ## License and publication status
 
-This repository is published as a **Public Preview** under the restrictive preview evaluation terms in [LICENSE](LICENSE). It is **not an open-source release** and does not grant unrestricted redistribution, modification, sublicensing, or commercial-use rights. Do not describe it as freely redistributable. Third-party components retain their own licenses: see [notices](THIRD_PARTY_NOTICES.md).
+Weavien's original source code is licensed under the Apache License 2.0 ([LICENSE](LICENSE), SPDX: `Apache-2.0`). Third-party components retain their respective licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [license scope](LICENSE_SCOPE.md). Brand marks and trademarks, external models, and independent assets are not automatically covered.
 
-See [preparation report](docs/GITHUB_PREPARATION.md) for publication scope and validation limits. The preferred 90.31 MiB Slim-RC is published on the [v2.0.0-preview.1 pre-release](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1). Cloud API testing is blocked pending real credentials, and clean-machine Windows testing has not been performed.
+The product remains a **Public Preview**. This current source license does not retroactively change the licensing status of the historical `v2.0.0-preview.1` Windows ZIP.
+
+See [preparation report](docs/GITHUB_PREPARATION.md) for publication scope and validation limits. Cloud API testing is blocked pending real credentials, and clean-machine Windows testing has not been performed.
 
 ## Workspace tree candidate
 
@@ -85,7 +87,7 @@ OFES research source and explicit research entrypoints remain in this repository
 
 ## License status
 
-This source tree currently includes the Weavien Preview 1 License. The repository's public visibility is for preview evaluation; the license restricts redistribution and modification and is not an open-source license. No open-source permissions are implied. Third-party components retain their own licenses.
+Weavien's original source code is licensed under Apache License 2.0 ([LICENSE](LICENSE), SPDX: `Apache-2.0`). Third-party components retain their respective licenses. See [LICENSE_SCOPE.md](LICENSE_SCOPE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The product remains a Public Preview; the historical Windows preview ZIP retains its original release licensing status.
 
 ## Release preparation
 
@@ -100,4 +102,4 @@ The current application version identifier is `2.0` (`weavien.__version__`). The
 
 ## Release status
 
-The application source identifies itself as version 2.0. The Windows package is a **Public Preview pre-release**, not a stable release or formal open-source release. The repository retains a restrictive Preview License; no open-source redistribution or modification permission is granted by this README.
+The application source identifies itself as version 2.0. The Windows package remains a **Public Preview pre-release**, not a stable release. The current `main` source license does not retroactively change the historical ZIP's licensing status.

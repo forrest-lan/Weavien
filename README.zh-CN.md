@@ -25,7 +25,9 @@ Weavien 是一个以 Markdown 为核心、集工作空间、本地知识管理�
 
 ## 当前状态
 
-本仓库以 **Public Preview** 形式公开，使用受限的 Preview License，不是正式开源项目。已批准的 Slim-RC 在当前 Windows 机器通过本次范围内的 GUI 验收；干净 Windows 机器尚未测试，云端 API 因缺少真实凭据而阻塞。
+## 许可
+
+Weavien 有权授权的原创源码采用 Apache License 2.0 开源许可证。第三方组件遵循各自许可证；品牌标志、商标和独立资源不因源码开源而自动获得授权。产品目前仍处于 **Public Preview** 阶段。详见 [LICENSE](LICENSE)、[LICENSE_SCOPE.md](LICENSE_SCOPE.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 支持 Markdown、多标签、Workspace、大纲、搜索、图片、公式、Mermaid、脑图、DOCX 导出及公文辅助。表格采用稳定的源码编辑方式。本地 AI 通过 llama-cpp-python 运行，模型独立，不需要另开 llama-server。
 
@@ -46,9 +48,7 @@ python app.py
 
 运行 `build_windows.bat`；脚本会优先复用原项目内 `.venv-build`，然后是 `.venv`，否则使用 PATH 中的 Python。全新环境的完整依赖清单是 [requirements-build.txt](requirements-build.txt)。源码 ZIP 不包含虚拟环境；覆盖原项目源码时保留原 `.venv-build` 即可复用。完整步骤与环境选择顺序见 [Windows 构建指南](docs/WINDOWS_BUILD.md)。
 
-## 许可
 
-当前 LICENSE 仍为限制修改和分发的预览评估许可，尚不是开源许可。公开仓库仅表示 Public Preview 源码可见，不授予自由再分发或修改权。详见 docs/GITHUB_PREPARATION.md。
 
 ## 文件夹树候选版
 
@@ -71,4 +71,5 @@ python app.py
 
 ## 发布状态
 
-应用运行时版本标识为 2.0。Windows 包是 **Public Preview 预发布版**，不是稳定版或正式开源发行。仓库保留受限的 Preview License；本 README 不授予开源再分发或修改权限。首选 90.31 MiB Slim-RC 已发布为 [v2.0.0-preview.1 Pre-release](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)。
+
+?????????? 2.0?Windows ??? **Public Preview ????**???????????????????? ZIP ???????? Slim-RC ???? [v2.0.0-preview.1 Pre-release](https://github.com/forrest-lan/Weavien/releases/tag/v2.0.0-preview.1)?
